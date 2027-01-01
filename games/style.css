@@ -107,6 +107,7 @@ footer div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 32p
 
 @media (max-width:1168px){.pager{margin:0 24px}}
 @media (max-width:940px){
+  #making h2,.txt p{transition:opacity .5s}#making.on h2,#making.on .txt p{opacity:0}
   .g{height:auto;padding-bottom:36px}.hang{position:relative;left:auto;margin:0 auto}
   .g::before{top:170px}.word{top:148px;font-size:min(calc(190cqw / var(--n)),46cqw)}
   .about,.g dl{position:relative;top:auto;left:auto;right:auto;width:min(440px,calc(100% - 48px));margin:34px auto 0}
