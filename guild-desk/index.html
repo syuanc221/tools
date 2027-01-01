@@ -4,221 +4,173 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>勇者公會櫃檯</title>
-<meta name="claude:search" content="第一人稱的櫃檯審核遊戲。玩家是勇者公會的櫃檯人員，比對申請書、冒險者證與水晶球，替排隊的冒險者蓋下核准或駁回，共五天，有隔日新聞與多種結局。畫面是插畫風公會大廳與木櫃檯。A Papers, Please style fantasy guild receptionist game in Traditional Chinese.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<meta name="claude:search" content="第一人稱的櫃檯審核遊戲。玩家是勇者公會的櫃檯人員，比對申請書、冒險者證與水晶球，替排隊的冒險者蓋下核准或駁回，共五天，有隔日新聞與多種結局。畫面是白色簡約介面，搭配寫實精緻的 3D 角色立繪。A Papers, Please style fantasy guild receptionist game in Traditional Chinese.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
 <style>
-:root{--wall:#1d5a62;--deep:#0f3a42;--wood:#9a4433;--wood2:#742e26;--paper:#fff7e0;--ink:#2b1b1a;--red:#d92b45;--blue:#1f55c4;--sky:#bfeee6;
---hand:"LXGW WenKai TC","Kaiti TC","BiauKai",serif;--ui:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+:root{--ink:#1c1b1f;--mute:#6d6a72;--line:#e3e0e4;--tint:#f5f3f5;--red:#c42847;--stage:#ddd6de}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--deep);color:var(--ink);font:500 16px/1.5 var(--ui);color-scheme:light;overflow:hidden;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
-button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color-scheme:light;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+b{font-weight:500}
 #game{height:100%;display:flex;flex-direction:column;position:relative}
-#hud{background:var(--deep);color:#fff;display:flex;align-items:center;gap:4px 14px;padding:6px max(16px,calc(50vw - 430px));font-size:14px}
-#hud b{font-size:18px;font-variant-numeric:tabular-nums}
-#hud button{min-width:44px;height:40px;border-radius:8px;background:#ffffff1f;padding:0 10px}
+#hud{display:flex;align-items:center;gap:4px 16px;padding:4px max(16px,calc(50vw - 400px));font-size:14px;color:var(--mute)}
+#hud b{color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+#hud button{min-width:44px;height:44px;text-align:right}
 #clock{flex:1;display:flex;align-items:center;gap:10px}
-#bar{flex:1;max-width:220px;height:8px;border-radius:4px;background:#ffffff2e;overflow:hidden}
-#bar i{display:block;height:100%;background:var(--sky);transition:width .4s}
-#scene{flex:1 1 200px;min-height:170px;position:relative;overflow:hidden;background:var(--wall)}
-#bg,#who{position:absolute;bottom:0;left:50%;transform:translateX(-50%)}
-#bg{width:100%;height:100%}
-#who{height:max(58%,calc(100% - 96px));max-height:440px;aspect-ratio:200/230}
-#who svg{width:100%;height:100%;display:block;overflow:visible}
-#who.in{animation:in .45s ease-out}#who.out{transform:translateX(120vw);transition:transform .45s ease-in}
-@keyframes in{from{transform:translateX(-120vw)}}
-#say{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 32px));background:#fff;border-radius:14px;padding:7px 14px 9px;box-shadow:0 4px 0 #0003;z-index:3}
-#say b{font-size:13px;color:var(--wood)}#say p{margin:0;min-height:1.5em}
-#say.hit{background:#ffe1e4}
-#poster{position:absolute;right:max(12px,calc(50% - 400px));bottom:14%;width:74px;background:#f4dfae;padding:5px 5px 2px;transform:rotate(3deg);box-shadow:0 3px 0 #0004;font:700 13px/1.4 var(--ui);text-align:center;z-index:2}
-#poster svg,.want svg{width:100%;display:block;background:#d8bd84}
-#desk{background:var(--wood);border-top:12px solid #c4654b;box-shadow:0 -5px 0 var(--wood2);padding:8px max(12px,calc(50vw - 400px)) 12px;position:relative;z-index:2;background-image:repeating-linear-gradient(0deg,#0000 0 46px,#742e2655 46px 48px)}
-#att{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;flex-wrap:wrap;color:#fff;font-size:14px}
-#att svg{width:32px;height:32px}#att .tray{display:flex;flex-wrap:wrap;gap:3px;background:#54201c;border-radius:10px;padding:4px 10px;min-height:44px;align-items:center}
-#att .letter{background:#fff;color:var(--ink);font:700 15px var(--hand);padding:6px 14px;min-height:44px;transform:rotate(-1deg);box-shadow:0 3px 0 #0004;display:flex;align-items:center;gap:8px}
-.seal{width:22px;height:22px;border-radius:50%;background:var(--red);box-shadow:inset 0 0 0 4px #b31f37}
-#docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+#bar{flex:1;max-width:200px;height:2px;background:var(--line)}#bar i{display:block;height:100%;background:var(--ink);transition:width .4s}
+#scene{flex:1 1 200px;min-height:170px;position:relative;overflow:hidden;background:linear-gradient(#e9e4ea,#cfc6d1)}
+#scene::before{content:"";position:absolute;left:50%;bottom:0;width:min(78%,420px);height:88%;transform:translateX(-50%);border-radius:999px 999px 0 0;background:linear-gradient(#fff,#f1ecf1)}
+#who{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:calc(100% - 6px);max-height:600px;aspect-ratio:3/4}
+#who img{width:100%;height:100%;display:block;object-fit:contain;object-position:bottom}
+#who img,.trio img{-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
+#who.in{animation:in .5s ease-out}#who.out{opacity:0;transition:opacity .35s}
+@keyframes in{from{opacity:0;transform:translateX(-46%)}}
+#line{position:absolute;top:10px;left:max(16px,calc(50% - 400px));font-size:14px;color:var(--mute);z-index:2}
+#say{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 32px));background:#fffffff2;border-radius:12px;padding:8px 16px 10px;z-index:3}
+#say b{font-size:13px;color:var(--mute)}#say p{margin:0;min-height:1.5em}
+#say.hit p{color:var(--red);font-weight:500}
+#poster{position:absolute;right:max(16px,calc(50% - 400px));top:12px;width:60px;background:#fff;border-radius:8px;overflow:hidden;font-size:13px;line-height:24px;text-align:center;z-index:2}
+#poster img{transform:scale(1.4);transform-origin:50% 14%}#poster{isolation:isolate}#poster span{position:relative;display:block;background:#fff}
+#poster img,.want img{width:100%;height:68px;display:block;object-fit:cover;object-position:50% 12%;background:var(--tint)}
+#desk{padding:6px max(16px,calc(50vw - 400px)) 16px;background:#fff}
+#att{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;flex-wrap:wrap;color:var(--mute);font-size:14px;line-height:1.35}
+#att svg{width:30px;height:30px}#att .tray{display:flex;flex-wrap:wrap;gap:4px;min-height:44px;align-items:center}
+#att .letter{min-height:40px;color:var(--ink);font-size:15px;border:1px solid var(--line);border-radius:8px;padding:0 14px}
+#att .asked{opacity:.6}#att .bad{outline:2px solid var(--red);outline-offset:3px;border-radius:8px}
+#docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #docs.one{grid-template-columns:minmax(0,420px);justify-content:center}
-.doc{background:var(--paper);padding:6px 8px 8px;position:relative;box-shadow:0 4px 0 #0004;transform:rotate(-.6deg)}
-.card{background:#d9eef0;border-radius:12px;transform:rotate(.7deg)}
-.doc h2{font:900 15px/1.5 var(--ui);margin:0;text-align:center;border-bottom:2px solid var(--ink)}
-.f{display:flex;width:100%;gap:8px;align-items:center;text-align:left;min-height:36px;padding:1px 3px;border-bottom:1px solid #2b1b1a30;line-height:1.2}
-.f:hover{background:#0000000d}.f span{font-size:13px;flex:none;opacity:.75}.f b{font:700 17px/1.15 var(--hand)}
-.f.asked{background:#0000000f}.f.bad{background:#ffb9c1}
-.top{display:grid;grid-template-columns:58px 1fr;gap:5px}.top .f{gap:5px}.top b{white-space:nowrap}.ph{padding:0;background:#fff;margin-top:4px;height:70px;overflow:hidden;border:2px solid #fff}
-.ph svg{width:100%;height:100%;display:block;background:#8ec9c4}.ph.bad{border-color:var(--red)}
+.doc{background:var(--tint);border-radius:12px;padding:8px 10px;position:relative}
+.doc h2{font-size:13px;font-weight:400;margin:0;color:var(--mute)}
+.f{display:flex;width:100%;gap:8px;align-items:center;text-align:left;min-height:36px;border-bottom:1px solid var(--line);line-height:1.2}
+.doc>.f:last-child{border:0}
+.f span{font-size:13px;flex:none;color:var(--mute)}.f b{font-size:16px}
+.f:hover b{text-decoration:underline;text-underline-offset:4px}
+.f.asked{opacity:.6}.f.bad b,.f.bad span{color:var(--red)}
+.top{display:grid;grid-template-columns:56px 1fr;gap:8px}.top .f{gap:6px}.top b{white-space:nowrap}
+.ph{height:68px;margin-top:3px;overflow:hidden;border-radius:6px;background:#fff}.ph.asked{opacity:.6}.ph.bad{outline:2px solid var(--red);opacity:1}
+.ph img{transform:scale(1.5);transform-origin:50% 12%;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 12%}
 #acts{display:grid;grid-template-columns:1fr auto auto 1fr;gap:8px;margin-top:12px}
-#acts button{min-height:56px;border-radius:10px;font-weight:900;color:#fff;padding:0 12px;box-shadow:0 4px 0 #0005}
-#acts button:active{transform:translateY(3px);box-shadow:0 1px 0 #0005}
-#no{background:var(--red);font-size:20px}#ok{background:var(--blue);font-size:20px}
-#orb,#book{background:var(--deep);font-size:14px;line-height:1.25}#acts small{display:block;font-size:13px;font-weight:500}
+#acts button{min-height:52px;border-radius:26px;padding:0 14px;font-size:14px;line-height:1.25}
+#acts small{display:block;font-size:13px;color:var(--mute)}
+#acts #no,#acts #ok{font-size:17px;font-weight:500}
+#no{border:1px solid var(--red);color:var(--red)}#ok{background:var(--ink);color:#fff}
 #acts button:disabled{opacity:.45;cursor:default}
-.mark{position:absolute;left:50%;top:50%;font:900 38px/1 var(--ui);padding:8px 14px;border:5px solid;border-radius:8px;transform:translate(-50%,-50%) rotate(-14deg);animation:stamp .25s .22s both;white-space:nowrap;pointer-events:none}
-.mark.y{color:var(--blue)}.mark.n{color:var(--red)}
-@keyframes stamp{from{opacity:0}to{opacity:.9}}
-#arm{position:absolute;left:50%;top:-10px;width:170px;z-index:5;pointer-events:none;display:none}
-#arm.go{display:block;animation:arm .6s both}
-@keyframes arm{0%{transform:translate(-50%,420px)}35%,50%{transform:translate(-50%,20px)}100%{transform:translate(-50%,440px)}}
-#veil{position:absolute;inset:0;z-index:10;background:#0f3a42e6;display:grid;place-items:center;overflow:auto;padding:16px}
+.mark{position:absolute;left:50%;top:50%;font:500 32px/1 "Noto Sans TC",sans-serif;padding:10px 18px;border:2px solid;border-radius:8px;transform:translate(-50%,-50%) rotate(-8deg);animation:stamp .25s both;white-space:nowrap;pointer-events:none;background:#fffc}
+.mark.n{color:var(--red)}
+@keyframes stamp{from{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1.5)}}
+#veil{position:absolute;inset:0;z-index:10;background:#fff;display:grid;place-items:center;overflow:auto;padding:24px 20px}
 #veil[hidden]{display:none}
-.sheet{background:var(--paper);width:min(600px,100%);padding:20px clamp(16px,4vw,32px) 24px;box-shadow:0 8px 0 #0005}
-.sheet h1{font:900 clamp(30px,7vw,42px)/1.1 var(--ui);margin:0 0 10px}.sheet h2{font:900 18px/1.4 var(--ui);margin:18px 0 4px}
-.sheet p{margin:6px 0}.sheet ul{margin:6px 0;padding-left:1.3em}.sheet li{margin:5px 0}
-.sheet .new{color:var(--red);font-weight:900}
-.news{font:400 18px/1.55 var(--hand);border-bottom:1px solid #2b1b1a40;padding:8px 0;margin:0!important}
-.go{display:block;width:100%;min-height:54px;background:var(--red);color:#fff;font-weight:900;font-size:18px;border-radius:10px;margin-top:16px;box-shadow:0 4px 0 #8d1529}
-.alt{background:var(--deep);box-shadow:0 4px 0 #06232a}
-.sum{display:flex;justify-content:space-between;border-bottom:1px solid #2b1b1a40;padding:5px 0}.sum b{font-variant-numeric:tabular-nums}
-.shop{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 12px;min-height:56px;background:#f3dfb4;border-radius:10px;margin-top:8px}
-.shop small{display:block;font-size:14px}.shop:disabled{opacity:.5;cursor:default}
-.want{display:flex;gap:14px;align-items:center}.want svg{width:96px}
-input{font:700 22px var(--hand);width:100%;min-height:52px;padding:6px 12px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:0}
-.sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.sug button{background:#f3dfb4;min-height:44px;padding:0 14px;border-radius:22px;font:700 17px var(--hand)}
-#title{padding:0;overflow:hidden}#title>div{padding:16px 24px 24px}#title>svg{display:block;width:100%;height:min(38vh,300px);background:var(--wall)}
-@media(max-height:690px){.f{min-height:32px}#acts button{min-height:48px}#acts{margin-top:8px}#scene{min-height:150px}}
-@media(max-width:420px){.top .f b{font-size:15px}#acts{gap:6px}#acts button{padding:0 8px}#hud{gap:4px 10px}}
+.sheet{width:min(520px,100%)}
+.sheet h1{font-weight:300;font-size:clamp(32px,8vw,44px);line-height:1.15;margin:0 0 12px}.sheet h2{font-size:14px;font-weight:400;color:var(--mute);margin:24px 0 4px}
+.sheet p{margin:8px 0}.sheet ul{margin:0;padding:0;list-style:none}.sheet li{padding:7px 0;border-bottom:1px solid var(--line)}
+.sheet .new{color:var(--red);font-weight:500}
+.news{border-bottom:1px solid var(--line);padding:8px 0;margin:0!important}
+.go{display:block;width:100%;min-height:54px;background:var(--ink);color:#fff;font-weight:500;font-size:17px;border-radius:27px;margin-top:24px}
+.alt{background:none;color:var(--ink);border:1px solid var(--line);margin-top:10px}
+.sum{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0}.sum b{font-variant-numeric:tabular-nums}
+.shop{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 16px;min-height:60px;background:var(--tint);border-radius:12px;margin-top:8px}
+.shop small{display:block;font-size:14px;color:var(--mute)}.shop:disabled{opacity:.5;cursor:default}
+.want{display:flex;gap:16px;align-items:center}.want img{width:84px;height:100px;border-radius:8px;flex:none}
+input{font:400 22px "Noto Sans TC",sans-serif;width:100%;min-height:54px;padding:6px 0;border:0;border-bottom:1px solid var(--ink);background:none;color:var(--ink);border-radius:0}
+.sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.sug button{background:var(--tint);min-height:44px;padding:0 16px;border-radius:22px}
+.trio{display:flex;justify-content:center;align-items:flex-end;height:min(44vh,360px);margin-bottom:20px;border-radius:16px;overflow:hidden;background:linear-gradient(#f4f0f4,#d6cdd8)}
+.trio img{height:96%;margin:0 -13%}.trio img:nth-child(2){height:100%;z-index:1}
+@media(max-height:690px){.f{min-height:32px}#acts button{min-height:46px}#acts{margin-top:8px}#desk{padding-bottom:10px}#scene{min-height:150px}}
+@media(max-width:420px){#acts{gap:6px}#acts button{padding:0 10px}#hud{gap:4px 10px}.doc{padding:8px}.top .f b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="game">
   <div id="hud"><span id="day"></span><div id="clock"><b id="time"></b><div id="bar"><i></i></div></div><span>金幣 <b id="gold"></b></span><span>信譽 <b id="rep"></b></span><button id="snd" aria-label="音效開關"></button></div>
-  <div id="scene"><svg id="bg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-    <button id="poster" aria-label="查看通緝令" hidden></button><div id="who"></div>
+  <div id="scene"><span id="line"></span><button id="poster" aria-label="查看通緝令" hidden></button><div id="who"></div>
     <div id="say" aria-live="polite"><b></b><p></p></div></div>
   <div id="desk"><div id="att"></div><div id="docs"></div>
     <div id="acts"><button id="no">駁回</button><button id="orb">水晶球<small>20 分</small></button><button id="book">規章<small>免費</small></button><button id="ok">核准</button></div>
-    <svg id="arm" viewBox="0 0 170 420" aria-hidden="true"><path d="M50 190Q40 260 20 420H150Q138 260 122 190Z" fill="#fff"/><path d="M96 190Q112 280 116 420H150Q138 260 122 190Z" fill="#d5e3e2"/><path d="M44 178h84v26H44z" fill="#d92b45"/><rect x="66" y="40" width="38" height="80" rx="14" fill="#54201c"/><rect x="40" y="108" width="90" height="24" rx="5" fill="#742e26"/><path d="M48 180Q36 120 54 92 62 78 84 78q30-2 38 22 8 34 2 80Z" fill="#f6cba6"/><path d="M56 100h62M54 120h66M54 140h66" stroke="#d99b75" stroke-width="3" stroke-linecap="round"/></svg>
-  </div>
+      </div>
   <div id="veil"></div>
 </div>
 <script>
 {
 const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const KEY='guild-desk-v1',OPEN=540,CLOSE=1020,BASE=50;
+const KEY='guild-desk-v2',OPEN=540,CLOSE=1020,BASE=50;
 
 /* ---------- 資料 ---------- */
-const NAMES=[['艾莉絲','艾莉斯'],['羅恩','羅思'],['薇拉','薇菈'],['凱因','凱恩'],['米露','米璐'],['托比','托此'],['莎夏','沙夏'],['巴爾克','巴爾古'],['諾亞','諾雅'],['琪琪莫','琪琪摸'],['雷歐','雷鷗'],['芬妮','芳妮'],['古斯塔','古斯培'],['伊芙','依芙'],['達米安','達未安'],['波妮','波泥'],['賽門','塞門'],['露娜','璐娜'],['歐文','歐又'],['緹亞','堤亞'],['馬可','馬叮'],['希爾達','希爾逹'],['尤里','尤裡'],['貝拉','貝菈'],['洛克','絡克'],['安潔','安傑'],['庫洛','庫落'],['梅伊','梅尹']];
-const RACES=['人類','精靈','獸人','矮人','龍族','骷髏'],JOBS=['戰士','法師','牧師','盜賊','弓手'];
+const CAST={w1:['羅恩','羅思','人類','戰士'],w2:['巴爾克','巴爾古','獸人','戰士'],m1:['希爾','希璽','精靈','法師'],m2:['諾亞','諾雅','人類','法師'],m3:['薇拉','薇菈','龍族','法師'],p1:['賽門','塞門','人類','牧師'],p2:['艾莉絲','艾莉斯','精靈','牧師'],r1:['庫洛','庫落','獸人','盜賊'],r2:['莎夏','沙夏','人類','盜賊'],a1:['伊凡','依凡','精靈','弓手'],a2:['尤里','尤裡','龍族','弓手'],a3:['芬妮','芳妮','人類','弓手']};
+const IDS=Object.keys(CAST),EXTRA=['wanted','blank','hero','demon','dragon','slime'],ALIAS=['凱因','歐文','雷歐'];
+const RACES=['人類','精靈','獸人','龍族'],JOBS=['戰士','法師','牧師','盜賊','弓手'];
 const RANK='FEDCBAS',QUESTS={F:['尋找走失的貓','幫奶奶除草','送便當到礦坑'],E:['驅趕史萊姆','採集藥草','護送醃菜'],D:['討伐哥布林','清理下水道','調查怪聲'],C:['討伐巨狼','探索古墓','護衛商隊'],B:['討伐獅鷲','封印詛咒書','深入迷宮'],A:['討伐飛龍','奪回要塞'],S:['潛入魔王城']};
 const LOOT=[['史萊姆核','驅趕史萊姆','E'],['哥布林耳','討伐哥布林','D'],['紅傘菇','採集藥草','E'],['巨狼牙','討伐巨狼','C']];
 const ODD=['專業睡覺員','氣氛組','史萊姆按摩師','地下城導遊','寶箱試開員','便當評論家','旁白','背景路人','無業（資深）','劍鞘','火把手','村口指路人'];
 const RULES={
  name:[1,'申請書和冒險者證的姓名必須一模一樣。'],rank:[1,'委託等級不能高於冒險者的階級。低到高是 F、E、D、C、B、A、S。'],
- age:[1,'就職登記要滿 15 歲。'],race:[1,'就職登記填的種族必須和本人外觀相符。職業欄隨便填都算數。'],
- date:[2,'冒險者證不能過期。'],photo:[2,'證件照必須是本人：看髮型、髮色和臉上特徵。'],
- job:[3,'接委託的人要真的會那一行。衣著可疑就用水晶球。'],count:[3,'領賞的戰利品數量不能比應繳數量少。'],
+ age:[1,'年齡要合理：人類不會超過 100 歲。其他種族很長壽，不用管。'],race:[1,'就職登記填的種族必須和本人外觀相符。職業欄隨便填都算數。'],
+ date:[2,'冒險者證不能過期。'],photo:[2,'證件照必須是本人：看臉、髮型和髮色。'],
+ job:[3,'接委託的人要真的會那一行。穿著和職業對不上，就用水晶球查。'],count:[3,'領賞的戰利品數量不能比應繳數量少。'],
  letter:[4,'B 級以上的委託要附推薦函，而且推薦對象必須是本人。'],wanted:[4,'通緝犯一律駁回，證件再齊全也一樣。']};
-const LOOKS={人類:'耳朵圓圓的，沒有角',精靈:'尖耳朵',獸人:'頭上有貓耳',矮人:'大鬍子',龍族:'頭上有角',骷髏:'就是骨頭'};
+const LOOKS={人類:'圓耳朵，沒有角',精靈:'尖耳朵',獸人:'頭上有獸耳',龍族:'頭上有角'},WEAR={戰士:'鎧甲',法師:'深藍長袍',牧師:'白袍與十字',盜賊:'黑皮衣與紅圍巾',弓手:'綠衣與皮肩帶'};
 const PLAN={1:[['reg'],['quest'],['blank'],['quest','rank'],['reg','age'],['quest','name'],['reg','race']],
  2:[['quest','date'],['back'],['quest','photo'],['slime'],['quest'],['reg','race'],['quest','rank']],
  3:[['loot'],['quest','job'],['loot','count'],['hero'],['quest','photo'],['quest'],['quest','date']],
  4:[['big'],['big','letter'],['quest','wanted'],['dragon'],['loot','count'],['quest','job'],['quest']],
  5:[['old'],['quest','job'],['quest','wanted'],['big','letter'],['old'],['loot','photo'],['demon']]};
 const SHOP={coffee:['熱咖啡機','每天晚 40 分鐘才打烊',40],glass:['老花眼鏡','質疑只花 5 分鐘',45],cat:['櫃檯貓','每天替你扛下第一次失誤',60]};
-const OKSAY={name:['從出生就叫這個名字。','我媽取的，有意見找她。'],race:['如你所見。','看不出來嗎？'],job:['做這行好多年了。','吃這行飯的，放心。'],quest:['貼在公告欄第三排那張。','我準備好了，便當都帶了。'],rank:['一級一級爬上來的。','考了三次才過。'],date:['上面日期寫得很清楚吧。','剛換過沒多久。'],photo:['那天沒睡好，不過是我沒錯。','拍照的人叫我不要笑。'],age:['數過生日蠟燭了。','年紀是秘密……好啦就是上面寫的。'],need:['你可以慢慢數。','一個都沒少。'],count:['還有點黏，小心手。'],letter:['跪了一個下午才求到的。'],rule:['嗯？']};
-const BADSAY={name:'呃，證件是……跟朋友借一下而已啦。',rank:'越級打怪比較快嘛！通融一下？',age:'……我明年就會滿了。再明年。',race:'被看出來了？我以為填這個比較好找工作。',date:'過期？我在迷宮裡迷路太久了……',photo:'那是我、我表哥。我們長得很像吧？不像嗎。',count:'路上肚子餓，吃掉了……',letter:'推薦函？我以為口頭說說就可以。',wanted:'你、你認錯人了！我只是長得很壞！',job:'當、當然是真的！只是今天手有點感冒。'};
-const OOPS={name:'冒名的{n}把委託搞砸了，證件本人表示完全不知情。',rank:'{n}越級挑戰，目前掛在樹上。平安，但下不來。',age:'{n}出任務途中睡著了，由媽媽領回。',race:'{n}謊報種族，員工健檢時醫生沉默了很久。',date:'{n}拿過期證件進迷宮，被守門的石像扣留。',photo:'有人拿別人的證件出任務，真正的本人今早來公會哭。',job:'{n}到現場才承認不會那一行，改用加油的。',count:'公會倉庫對帳對不攏，會計熬夜了。',letter:'{n}沒有推薦就闖進高級委託，正在寫檢討書。',wanted:'通緝犯{n}大搖大擺走出公會，還順走一支筆。'};
+const OKSAY={name:['從出生就叫這個名字。','我媽取的，有意見找她。'],race:['如你所見。','看不出來嗎？'],job:['做這行好多年了。','吃這行飯的，放心。'],quest:['貼在公告欄第三排那張。','我準備好了，便當都帶了。'],rank:['一級一級爬上來的。','考了三次才過。'],date:['上面日期寫得很清楚吧。','剛換過沒多久。'],photo:['那天沒睡好，不過是我沒錯。','拍照的人叫我不要笑。'],age:['數過生日蠟燭了。','保養得好而已。'],need:['你可以慢慢數。','一個都沒少。'],count:['還有點黏，小心手。'],letter:['跪了一個下午才求到的。'],rule:['嗯？']};
+const BADSAY={name:'呃，證件是……跟朋友借一下而已啦。',rank:'越級打怪比較快嘛！通融一下？',age:'啊，我填的是心理年齡。',race:'被看出來了？我以為填這個比較好找工作。',date:'過期？我在迷宮裡迷路太久了……',photo:'那是我、我表哥。我們長得很像吧？不像嗎。',count:'路上肚子餓，吃掉了……',letter:'推薦函？我以為口頭說說就可以。',wanted:'你、你認錯人了！我只是長得很壞！',job:'當、當然是真的！只是今天手有點感冒。'};
+const OOPS={name:'冒名的{n}把委託搞砸了，證件本人表示完全不知情。',rank:'{n}越級挑戰，目前掛在樹上。平安，但下不來。',age:'{n}因為年齡欄太離譜，被歷史學會帶走研究。',race:'{n}謊報種族，員工健檢時醫生沉默了很久。',date:'{n}拿過期證件進迷宮，被守門的石像扣留。',photo:'有人拿別人的證件出任務，真正的本人今早來公會哭。',job:'{n}到現場才承認不會那一行，改用加油的。',count:'公會倉庫對帳對不攏，會計熬夜了。',letter:'{n}沒有推薦就闖進高級委託，正在寫檢討書。',wanted:'通緝犯{n}大搖大擺走出公會，還順走一支筆。'};
 const SPECIAL={
- blank:{name:'小隨',say:'職業那欄……我不知道要填什麼。櫃檯你幫我隨便填一個好不好？',look:{race:'人類',hair:1,hc:'#f08bb0',eye:'#3b7f9c',skin:0}},
- slime:{name:'波波',say:'噗啾。我要登記職業。我的職業是「人類」。',form:{race:'史萊姆',age:'3 天',job:'人類'},look:{race:'史萊姆'},free:'公會長備註：史萊姆的年齡規章沒寫，你自己看著辦。',
+ blank:{name:'小隨',say:'職業那欄……我不知道要填什麼。櫃檯你幫我隨便填一個好不好？'},
+ slime:{name:'波波',say:'噗啾。我要登記職業。我的職業是「人類」。',form:{race:'史萊姆',age:'3 天',job:'人類'},free:'公會長備註：史萊姆的年齡規章沒寫，你自己看著辦。',
   y:'史萊姆波波正式成為職業「人類」。今天第一天上班，已經想請假。',n:'史萊姆波波在門口哭了一夜，公會大廳意外變得非常乾淨。'},
- hero:{name:'亞倫',say:'我是勇者，等級 99。我想轉職……當農夫。拜託了，我好累。',form:{race:'人類',age:'24',job:'農夫'},look:{race:'人類',hair:0,hc:'#f2c14b',eye:'#2f72c9',skin:0,mark:1,job:'戰士'},free:'公會長備註：他是我們的招牌。但職業欄隨便填都算數，你決定。',
+ hero:{name:'亞倫',say:'我是勇者，等級 99。我想轉職……當農夫。拜託了，我好累。',form:{race:'人類',age:'24',job:'農夫'},free:'公會長備註：他是我們的招牌。但職業欄隨便填都算數，你決定。',
   y:'前勇者亞倫的馬鈴薯大豐收。記者問到魔王，他問記者要不要買馬鈴薯。',n:'勇者亞倫繼續上工，今天第七次路過菜園，站了很久。'},
- dragon:{name:'格蘭',say:'吾要接這張委託。獎金五百金幣，是吧？',look:{race:'巨龍'},free:'公會長備註：證件齊全。就是……你看一下委託名稱。',
+ dragon:{name:'格蘭',say:'吾要接這張委託。獎金五百金幣，是吧？',free:'公會長備註：證件齊全。就是……你看一下委託名稱。',
   y:'赤龍格蘭已遭赤龍格蘭討伐成功，雙方都表示過程愉快，獎金已領。',n:'赤龍格蘭申訴遭到歧視，在公會屋頂靜坐，屋頂撐不太住。'},
- demon:{name:'魔王',say:'聽說這裡職業隨便填都會真的就職。那我要當「公會櫃檯」。',form:{race:'魔族',age:'1,204',job:'公會櫃檯'},look:{race:'魔族'},free:'公會長備註：規章上找不到拒絕的理由，也找不到答應的勇氣。',y:'',n:''}};
+ demon:{name:'魔王',say:'聽說這裡職業隨便填都會真的就職。那我要當「公會櫃檯」。',form:{race:'魔族',age:'1,204',job:'公會櫃檯'},free:'公會長備註：規章上找不到拒絕的理由，也找不到答應的勇氣。',y:'',n:''}};
 
-/* ---------- 人物繪圖 ---------- */
-const SKIN=[['#ffd9ba','#eeb48f'],['#e9ae7f','#cb8a5c'],['#a96c48','#8a5234']],HC=['#5b3524','#f2c14b','#c8402f','#e9e4f5','#3f6fb5','#2c2436','#f08bb0','#4f9a72'],EY=['#3b7f9c','#8a4b22','#5a3fa0','#2f8a55'];
-const CLO={戰士:['#8fa3b0','#5f7482'],法師:['#5a3fa0','#3f2a78'],牧師:['#fbf6ea','#d3cdbd'],盜賊:['#4b4a57','#302f3b'],弓手:['#4d8a4a','#336334']};
-let uid=0;
-function person(t){
- const u='c'+uid++,P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,wrap=s=>`<svg viewBox="0 0 200 230" role="img" aria-label="申請人"><defs><clipPath id="${u}"><path d="M56 92Q54 44 100 44t44 48q0 52-44 62-44-10-44-62Z"/></clipPath></defs>${s}</svg>`;
- if(t.race==='史萊姆')return wrap(P('M22 230Q12 120 62 92 84 78 100 52q16 26 38 40 50 28 40 138Z','#58c9dd')+P('M122 84q16 8 26 14 42 34 30 132h-34q26-80-22-146Z','#35a5c2')+P('M52 124q8-18 26-24-8 18-16 30Z','#d8fbff')+'<ellipse cx="78" cy="156" rx="8" ry="12" fill="#163b4d"/><ellipse cx="122" cy="156" rx="8" ry="12" fill="#163b4d"/><circle cx="81" cy="151" r="3" fill="#fff"/><circle cx="125" cy="151" r="3" fill="#fff"/><path d="M88 178q12 12 24 0" fill="none" stroke="#163b4d" stroke-width="4" stroke-linecap="round"/><path d="M76 222l24-10 24 10-24 9Z" fill="#d92b45"/>');
- if(t.race==='巨龍')return wrap(P('M0 230Q10 150 60 140h80q50 10 60 90Z','#a82a2a')+P('M70 150h60l16 80H54Z','#f2c987')+P('M64 178h72M60 202h80','none','stroke="#cf9c58" stroke-width="5"')+P('M52 50Q30 30 34 0 62 16 76 40ZM148 50q22-20 18-50-28 16-42 40Z','#f7e3bd')+P('M44 80Q46 34 100 32t56 48q2 34-16 50-4 34-40 34t-40-34Q42 114 44 80Z','#d8403a')+P('M128 38q26 12 28 42 2 34-16 50-4 34-40 34 28-24 34-60 4-34-6-66Z','#a82a2a')+P('M64 116q36-16 72 0 2 42-36 44-38-2-36-44Z','#ec6a55')+'<ellipse cx="86" cy="122" rx="5" ry="4" fill="#5d1518"/><ellipse cx="114" cy="122" rx="5" ry="4" fill="#5d1518"/><path d="M76 142q24 12 48 0" fill="none" stroke="#5d1518" stroke-width="4"/><path d="M84 145l4 9 5-7ZM108 147l4 8 5-9Z" fill="#fff"/><ellipse cx="72" cy="86" rx="12" ry="10" fill="#ffe27a"/><ellipse cx="128" cy="86" rx="12" ry="10" fill="#ffe27a"/><path d="M72 77v18M128 77v18" stroke="#3a0d10" stroke-width="5"/><path d="M56 72l28 6M144 72l-28 6" stroke="#7d1c1f" stroke-width="6" stroke-linecap="round"/>');
- const sk=t.race==='骷髏'?['#f4f0e2','#cfc9b4']:t.race==='魔族'?['#b9a3d6','#9079b4']:SKIN[t.skin||0],hc=t.race==='魔族'?'#2a1836':t.hc,bone=t.race==='骷髏',c=t.race==='魔族'?['#3a1d33','#241020']:CLO[t.job]||['#c98b4e','#a36a35'];let s='';
- if(!bone&&(t.hair===1))s+=P('M48 84Q46 30 100 30t52 54q4 60 8 96H40q4-40 8-96Z',hc);
- if(!bone&&(t.hair===3))s+=P('M50 70Q16 76 22 130q4 26 16 34 4-40 20-70ZM150 70q34 6 28 60-4 26-16 34-4-40-20-70Z',hc);
- if(t.race==='魔族')s+=P('M10 230Q0 130 50 150l50 26 50-26q50-20 40 80Z','#d92b45')+P('M48 84Q40 20 100 24t52 60l10 90H38Z',hc);
- s+=P('M26 230q0-58 46-66h56q46 8 46 66Z',c[0])+P('M128 164q46 8 46 66h-34q4-40-12-66Z',c[1]);
- s+=P('M84 138h32v28q-16 16-32 0Z',sk[1]);
- if(t.job==='戰士')s+=P('M20 206q-2-38 34-42 20 2 22 20-26 2-36 28ZM180 206q2-38-34-42-20 2-22 20 26 2 36 28Z','#d5e0e6')+P('M180 206q2-38-34-42 18 12 18 48Z','#a5b6c0')+P('M74 184h52v46H74Z','#b9c8d1');
- else if(t.job==='牧師')s+=P('M84 168h32v62H84Z','#3aa0a8')+P('M97 182h6v10h10v6h-10v20h-6v-20H87v-6h10Z','#fff');
- else if(t.job==='法師')s+=P('M70 166l30 30 30-30 8 6-38 40-38-40Z','#f2c14b');
- else if(t.job==='盜賊')s+=P('M62 158q38 24 76 0l6 18q-44 24-88 0Z','#d92b45');
- else if(t.job==='弓手')s+=P('M52 172l14-6 84 64h-26Z','#7a4a28');
- else if(t.race!=='魔族')s+=P('M78 164l22 24 22-24 6 4-28 34-28-34Z','#fff3d6');
- if(t.race==='精靈')s+=P('M58 92L18 74q10 34 42 40ZM142 92l40-18q-10 34-42 40Z',sk[0])+P('M54 96l-24-12q10 18 26 22ZM146 96l24-12q-10 18-26 22Z',sk[1]);
- else if(!bone)s+=`<circle cx="56" cy="98" r="10" fill="${sk[1]}"/><circle cx="144" cy="98" r="10" fill="${sk[1]}"/>`;
- s+=P('M56 92Q54 44 100 44t44 48q0 52-44 62-44-10-44-62Z',sk[0])+`<g clip-path="url(#${u})">`+P('M132 40h20v120h-60q48-30 40-120Z',sk[1],'opacity=".6"')+'</g>';
- if(bone)s+='<ellipse cx="80" cy="96" rx="14" ry="15" fill="#2c2436"/><ellipse cx="120" cy="96" rx="14" ry="15" fill="#2c2436"/><circle cx="82" cy="97" r="4" fill="#7ff0e0"/><circle cx="118" cy="97" r="4" fill="#7ff0e0"/><path d="M100 110l-6 12h12Z" fill="#2c2436"/><path d="M78 132h44M86 126v12M95 126v14M105 126v14M114 126v12" stroke="#2c2436" stroke-width="3"/>';
- else{const e=t.race==='魔族'?'#d92b45':t.eye;s+=[80,120].map(x=>`<ellipse cx="${x}" cy="100" rx="9" ry="12" fill="#fff"/><ellipse cx="${x}" cy="101" rx="7" ry="10" fill="${e}"/><ellipse cx="${x}" cy="103" rx="3.5" ry="6" fill="#1d1420"/><circle cx="${x+3}" cy="96" r="3" fill="#fff"/><path d="M${x-11} 92q11-9 22 0" fill="none" stroke="#33202a" stroke-width="4" stroke-linecap="round"/>`).join('')+`<path d="M90 130q10 7 20 0" fill="none" stroke="#8a3b35" stroke-width="3.5" stroke-linecap="round"/><path d="M100 112v5" stroke="${sk[1]}" stroke-width="4" stroke-linecap="round"/>`;
-  if(t.race!=='魔族')s+='<ellipse cx="68" cy="119" rx="7" ry="4" fill="#f0796f" opacity=".45"/><ellipse cx="132" cy="119" rx="7" ry="4" fill="#f0796f" opacity=".45"/>';}
- if(t.mark===1)s+='<path d="M126 108l14 22M126 122l12-5" stroke="#b8322f" stroke-width="4" stroke-linecap="round"/>';
- if(t.mark===2)s+='<g fill="#ffffff44" stroke="#2b1b1a" stroke-width="4"><circle cx="79" cy="101" r="16"/><circle cx="121" cy="101" r="16"/><path d="M95 101h10"/></g>';
- if(t.race==='矮人')s+=P('M56 112q12 18 30 12 14-8 28 0 18 6 30-12 8 70-44 92-52-22-44-92Z',hc)+P('M144 112q8 70-44 92 30-36 26-82 10 0 18-10Z','#0002')+'<path d="M90 134q10 7 20 0" fill="none" stroke="#5a221d" stroke-width="4" stroke-linecap="round"/>';
- if(!bone){const hs=['M52 96Q40 30 100 30t48 66q-8-12-12-26-10 8-20 6l4-10q-20 14-42 12l6-8q-20 8-32 26Z','M52 104Q42 32 100 32t48 72q-10-14-12-34-36 2-72 0-4 20-12 34Z','M52 92Q40 44 62 40 62 18 84 28 96 6 112 26q24-12 26 14 22 8 10 52-8-10-12-20l-12 6-8-12-14 12-12-10-14 12-8-8q-8 8-10 20Z','M52 100Q42 32 100 32t48 68q-8-24-46-40-36 12-50 40Z'];
-  s+=P(hs[t.race==='魔族'?1:t.hair||0],hc)+P('M70 52q12-12 30-12-14 6-22 16Z','#fff','opacity=".4"');}
- if(t.race==='獸人')s+=P('M52 62Q44 20 50 8q26 10 38 32ZM148 62q8-42 2-54-26 10-38 32Z',hc)+P('M58 48q-3-18-1-26 12 7 18 18ZM142 48q3-18 1-26-12 7-18 18Z','#f4a79d');
- if(t.race==='龍族')s+=P('M60 52Q34 40 34 8q16 22 42 28ZM140 52q26-12 26-44-16 22-42 28Z','#f1e1b8')+P('M140 52q26-12 26-44-2 26-32 36Z','#c8b07a');
- if(t.race==='魔族')s+=P('M58 54Q10 50 22-4q14 30 54 34ZM142 54q48-4 36-58-14 30-54 34Z','#5b2440')+P('M76 34l8-20 16 14 16-14 8 20Z','#f2c14b');
- if(t.hat!==0){
-  if(t.job==='法師')s+=P('M32 58Q100 34 168 58q-10 14-68 12-58 2-68-12Z','#3f2a78')+P('M60 52Q82 14 124-10q-2 30 18 62-40 12-82 0Z','#5a3fa0')+P('M58 48q42 12 86 0l2 10q-44 12-90 0Z','#f2c14b');
-  if(t.job==='弓手')s+=P('M44 56Q60 16 120 20q28 6 36 34-56-10-112 2Z','#4d8a4a')+P('M120 26q20-26 44-28-4 24-36 38Z','#d92b45');
-  if(t.job==='牧師')s+=P('M62 46q-2-34 38-40 40 6 38 40-38-10-76 0Z','#fbf6ea')+P('M96 14h8v8h8v7h-8v10h-8V29h-8v-7h8Z','#3aa0a8');
- }
- return wrap(s);
-}
+/* ---------- 圖 ---------- */
+const person=id=>`<img src="cast/${id}.webp" alt="" draggable="false">`;
+for(const id of IDS.concat(EXTRA))new Image().src=`cast/${id}.webp`;
 const loot=n=>`<svg viewBox="0 0 32 32" aria-hidden="true">${{史萊姆核:'<circle cx="16" cy="16" r="12" fill="#58c9dd"/><path d="M21 6a12 12 0 0 1-9 21 16 16 0 0 0 9-21Z" fill="#2b93b3"/><circle cx="12" cy="12" r="3" fill="#fff"/>',哥布林耳:'<path d="M4 8Q24 2 29 16 24 30 12 26 14 16 4 8Z" fill="#7db54c"/><path d="M11 11q12-1 13 6-2 7-8 6 2-7-5-12Z" fill="#4c7d2e"/>',紅傘菇:'<path d="M12 16h8l2 13H10Z" fill="#fff3d6"/><path d="M3 18Q4 3 16 3t13 15Q16 22 3 18Z" fill="#e5394a"/><circle cx="11" cy="11" r="2.5" fill="#fff"/><circle cx="20" cy="9" r="2.5" fill="#fff"/><circle cx="22" cy="15" r="2" fill="#fff"/>',巨狼牙:'<path d="M8 4q9-3 16 2-1 16-11 24Q6 18 8 4Z" fill="#fffbea"/><path d="M19 4l5 2q-1 16-11 24 8-12 6-26Z" fill="#d6cba6"/>'}[n]}</svg>`;
-const wallArt=()=>`<rect width="800" height="400" fill="#1d5a62"/><path d="M0 0h800v46H0z" fill="#742e26"/><path d="M0 46h800v8H0z" fill="#54201c"/>`+
- [110,400,690].map(x=>`<path d="M${x-70} 300V150q0-70 70-80 70 10 70 80v150Z" fill="#0f3a42"/><path d="M${x-58} 300V152q0-58 58-68 58 10 58 68v148Z" fill="#bfeee6"/><path d="M${x-58} 262q26-34 58-12t58-20v70h-116Z" fill="#7ccabb"/><path d="M${x-20} 250v-46h10v-14l10-12 10 12v14h10v46Z" fill="#5aa9a3"/><path d="M${x} 84v216M${x-58} 170h116" stroke="#0f3a42" stroke-width="6"/>`).join('')+
- [255,545].map(x=>`<path d="M${x-34} 54h68v150l-34-28-34 28Z" fill="#d92b45"/><path d="M${x} 54h34v150l-34-28Z" fill="#ae1e36"/><path d="M${x-4} 78h8v44h14v8h-14v22h-8v-22h-14v-8h14Z" fill="#fff7e0"/>`).join('')+
- '<path d="M0 300h800v100H0z" fill="#54201c"/><path d="M0 300h800v10H0z" fill="#9a4433"/><path d="M0 300l300-0-80 100H0Z" fill="#bfeee6" opacity=".12"/>';
-const queue=n=>Array.from({length:Math.min(n,6)},(_,i)=>{const x=[250,560,170,640,90,720][i],k=1-i*.06,h=['M-16-128l16-36 16 36Z','M-22-112l-4-28 18 12ZM22-112l4-28-18 12Z','M-20-116Q0-140 20-116Z'][i%3];return`<g transform="translate(${x} 400) scale(${k})" fill="#0f3a42"><path d="M-44 0q-2-84 44-86 46 2 44 86Z"/><circle cy="-104" r="25"/><path d="${h}"/></g>`}).join('');
-const catArt='<g transform="translate(120 318)"><path d="M0 84Q-8 30 34 26q44 4 40 58Z" fill="#f3ece0"/><path d="M50 28q28 10 24 56H56q8-30-6-56Z" fill="#d9cdbb"/><path d="M8 30L8-8l18 12h18L62-8v38Q36 52 8 30Z" fill="#f3ece0"/><path d="M44 4L62-8v38q-8 8-16 10Z" fill="#e39b52"/><path d="M20 18q4-4 8 0M42 18q4-4 8 0M30 26q5 5 10 0" fill="none" stroke="#2b1b1a" stroke-width="3" stroke-linecap="round"/></g>';
-
 /* ---------- 產生申請人 ---------- */
 let S,busy=false;
-const look=(o={})=>({race:pick(RACES),hair:R()*4|0,hc:pick(HC),eye:pick(EY),skin:R()*3|0,mark:pick([0,0,1,2]),...o});
 const fmt=(y,m,d)=>`${y}/${m}/${d}`,today=()=>fmt(312,4,10+S.day);
 function make([kind,flaw],used){
- if(SPECIAL[kind]){const q=SPECIAL[kind],c={kind:'reg',sp:kind,look:{...q.look},say:q.say,asked:{},form:kind==='dragon'?{name:q.name,job:'龍',quest:'討伐赤龍格蘭',rank:'S'}:{name:q.name,...(q.form||{race:'人類',age:'17',job:''})}};
-  if(kind==='dragon'){c.kind='quest';c.card={name:q.name,race:'巨龍',job:'龍',rank:'S',date:fmt(999,1,1),look:q.look};c.letter=q.name}return c}
- if(kind==='back'){const b=SPECIAL.blank,j=S.flags.job||'無業';return{kind:'quest',look:{...b.look},asked:{},real:j,say:S.flags.job?`是你！上次隨便填的「${j}」……我居然真的就職了。今天來接第一份委託！`:'上次被你駁回了，隔壁鎮幫我辦了證。職業欄他們也隨便填。',form:{name:b.name,job:j,quest:'尋找走失的貓',rank:'F'},card:{name:b.name,race:'人類',job:j,rank:'F',date:fmt(313,4,11),look:{...b.look}}}}
- let nm;do nm=pick(NAMES);while(used.has(nm[0]));used.add(nm[0]);const name=nm[0];
- if(kind==='reg'){const l=look();let race=l.race,age=String({精靈:120,矮人:60,骷髏:300,龍族:80}[race]||16+R()*30|0);
-  if(flaw==='age'){l.race=race='人類';age=String(pick([9,11,13,14]))}
-  if(flaw==='race'){l.race=pick(RACES.slice(1));race=pick(RACES.filter(r=>r!==l.race));age='28'}
-  const job=pick(ODD.concat(JOBS));return{kind:'reg',flaw,look:l,asked:{},say:pick([`我想當${job}。真的。`,'第一次來，這張表這樣填對嗎？','職業欄我隨便寫的，不會真的就職吧？']),form:{name,race,age,job}}}
- const job=pick(JOBS),l=look({job});let ri=kind==='big'?4+(R()*2|0):1+(R()*3|0),qr=Math.max(0,ri-(R()*2|0));if(kind==='big')qr=4;
+ if(SPECIAL[kind]){const q=SPECIAL[kind],c={kind:'reg',sp:kind,look:kind,say:q.say,asked:{},form:kind==='dragon'?{name:q.name,job:'龍',quest:'討伐赤龍格蘭',rank:'S'}:{name:q.name,...(q.form||{race:'人類',age:'22',job:''})}};
+  if(kind==='dragon'){c.kind='quest';c.card={name:q.name,race:'巨龍',job:'龍',rank:'S',date:fmt(999,1,1),look:kind};c.letter=q.name}return c}
+ if(kind==='back'){const b=SPECIAL.blank,j=S.flags.job||'無業';return{kind:'quest',look:'blank',asked:{},real:j,say:S.flags.job?`是你！上次隨便填的「${j}」……我居然真的就職了。今天來接第一份委託！`:'上次被你駁回了，隔壁鎮幫我辦了證。職業欄他們也隨便填。',form:{name:b.name,job:j,quest:'尋找走失的貓',rank:'F'},card:{name:b.name,race:'人類',job:j,rank:'F',date:fmt(313,4,11),look:'blank'}}}
+ const fit=IDS.filter(i=>!used.has(i)&&(flaw!=='age'||CAST[i][2]==='人類')&&(flaw!=='race'||CAST[i][2]!=='人類')),least=Math.min(...fit.map(i=>S.seen[i]||0)),id=pick(fit.filter(i=>(S.seen[i]||0)===least)),[cn,typo,race0,real0]=CAST[id];
+ const name=flaw==='wanted'?pick(ALIAS):cn;if(flaw!=='wanted'){used.add(id);S.seen[id]=(S.seen[id]||0)+1}
+ if(kind==='reg'){let race=race0,age=String(race==='人類'?20+R()*12|0:race==='獸人'?25+R()*20|0:120+R()*300|0);
+  if(flaw==='age')age=String(pick([312,999,1024]));
+  if(flaw==='race')race=pick(RACES.filter(r=>r!==race0)),age=race==='人類'?'27':age;
+  const job=pick(ODD);return{kind:'reg',flaw,look:id,asked:{},say:pick([`我想當${job}。認真的。`,'第一次來，這張表這樣填對嗎？','職業欄我隨便寫的，不會真的就職吧？']),form:{name,race,age,job}}}
+ const job=flaw==='job'?pick(JOBS.filter(j=>j!==real0)):flaw==='wanted'?'戰士':real0,race=flaw==='wanted'?'人類':race0,face=flaw==='wanted'?'wanted':id;let ri=kind==='big'?4+(R()*2|0):1+(R()*3|0),qr=Math.max(0,ri-(R()*2|0));if(kind==='big')qr=4;
  if(kind!=='big'&&flaw==='rank')qr=ri+1+(R()*2|0);
  if(kind==='quest'&&flaw!=='rank')qr=Math.min(qr,3);
  if(flaw==='rank'&&S.day<4)qr=Math.min(qr,6);
- const c={kind:'quest',flaw,look:l,asked:{},real:job,say:pick(['麻煩一下，我要接這張委託。','隊伍排好長喔。我接這個。','快點快點，隊友在外面等。','你好，今天也辛苦了。我想出任務。']),form:{name,job,quest:pick(QUESTS[RANK[qr]]),rank:RANK[qr]},card:{name,race:l.race,job,rank:RANK[ri],date:fmt(312+(R()*3|0),5+(R()*7|0),1+(R()*28|0)),look:{...l}}};
+ const c={kind:'quest',flaw,look:face,asked:{},real:flaw==='job'?real0:job,say:pick(['麻煩一下，我要接這張委託。','隊伍排好長喔。我接這個。','快點快點，隊友在外面等。','你好，今天也辛苦了。我想出任務。']),form:{name,job,quest:pick(QUESTS[RANK[qr]]),rank:RANK[qr]},card:{name,race,job,rank:RANK[ri],date:fmt(312+(R()*3|0),5+(R()*7|0),1+(R()*28|0)),look:face}};
  if(kind==='loot'){const L=pick(LOOT),n=4+(R()*5|0);ri=Math.max(ri,RANK.indexOf(L[2]));c.kind='loot';c.card.rank=RANK[ri];c.form={name,job,quest:L[1],need:`${L[0]} ×${n}`};c.loot=[L[0],flaw==='count'?n-1-(R()*2|0):n];c.say=pick(['打完了！來領賞。','任務完成，戰利品都在這。','累死了，獎金先給我。'])}
  if(kind==='big')c.letter=name;
- if(flaw==='letter')c.letter=R()<.5?'':pick(NAMES.filter(n=>!used.has(n[0])))[0];
- if(flaw==='name')c.card.name=nm[1];
+ if(flaw==='letter')c.letter=R()<.5?'':pick(IDS.filter(i=>i!==id).map(i=>CAST[i][0]));
+ if(flaw==='name')c.card.name=typo;
  if(flaw==='date'||kind==='old')c.card.date=pick([fmt(311,8,20),fmt(312,4,2),fmt(312,3,28)]);
- if(flaw==='photo'){if(l.race==='骷髏')l.race=c.card.race='人類';const k=c.card.look;k.race=l.race;k.hair=(l.hair+1+(R()*3|0))%4;k.hc=pick(HC.filter(h=>h!==l.hc));k.mark=l.mark?0:pick([1,2])}
- if(flaw==='job'){const real=pick(JOBS.filter(j=>j!==job));c.real=real;l.job=real;c.card.look.job=real}
- if(flaw==='wanted'){c.look={...S.wanted};c.card.look={...S.wanted};c.card.race=S.wanted.race;c.form.job=c.card.job=c.real='戰士'}
+ if(flaw==='photo')c.card.look=pick(IDS.filter(i=>i!==id&&CAST[i][2]===race0));
  return c}
 function newDay(){S.t=OPEN;S.i=0;S.log=[];S.shield=!!S.own.cat;S.orb=false;S.done='';S.say='';S.phase='morning';
- if(S.day>=4)S.wanted={race:pick(['人類','精靈','獸人']),hair:2,hc:'#4f9a72',eye:'#8a4b22',skin:R()*2|0,mark:1,job:'戰士'};
+ S.wanted=S.day>=4;
  const used=new Set,p=PLAN[S.day].slice(),sp=p.map((x,i)=>SPECIAL[x[0]]?i:-1).filter(i=>i>=0),rest=shuf(p.filter((x,i)=>i&&!sp.includes(i)));
  S.q=p.map((x,i)=>!i||sp.includes(i)?x:rest.shift()).map(x=>make(x,used));
- if(S.wanted)for(const c of S.q)if(c.flaw!=='wanted'&&c.look.hc==='#4f9a72'){c.look.hc='#3f6fb5';if(c.card&&c.flaw!=='photo')c.card.look.hc='#3f6fb5'}
 }
-const fresh=()=>{S={day:1,gold:30,rep:5,own:{},flags:{},news:[],right:0,total:0,phase:'title',mute:S?.mute||false};newDay();S.phase='title'};
+const fresh=()=>{S={v:2,seen:{},day:1,gold:30,rep:5,own:{},flags:{},news:[],right:0,total:0,phase:'title',mute:S?.mute||false};newDay();S.phase='title'};
 const close=()=>CLOSE+(S.own.coffee?40:0),cur=()=>S.q[S.i],save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------- 音效 ---------- */
 let ac;function snd(k){if(S.mute)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();const t=ac.currentTime,n=(f,f2,d,ty,v,w=0)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t+w);o.frequency.exponentialRampToValueAtTime(f2,t+w+d);g.gain.setValueAtTime(v,t+w);g.gain.exponentialRampToValueAtTime(.001,t+w+d);o.connect(g).connect(ac.destination);o.start(t+w);o.stop(t+w+d)};
- ({stamp:()=>{n(150,45,.16,'triangle',.5,.2)},tap:()=>n(520,420,.05,'triangle',.12),hit:()=>{n(330,330,.1,'square',.06);n(494,494,.18,'square',.06,.1)},orb:()=>{n(500,1200,.5,'sine',.12);n(750,1700,.5,'sine',.07,.08)},good:()=>{n(660,660,.1,'triangle',.16);n(990,990,.2,'triangle',.16,.1)},bad:()=>n(190,90,.35,'sawtooth',.1)})[k]()}catch(e){}}
+ ({stamp:()=>{n(150,45,.16,'triangle',.5)},tap:()=>n(520,420,.05,'triangle',.12),hit:()=>{n(330,330,.1,'square',.06);n(494,494,.18,'square',.06,.1)},orb:()=>{n(500,1200,.5,'sine',.12);n(750,1700,.5,'sine',.07,.08)},good:()=>{n(660,660,.1,'triangle',.16);n(990,990,.2,'triangle',.16,.1)},bad:()=>n(190,90,.35,'sawtooth',.1)})[k]()}catch(e){}}
 
 /* ---------- 畫面 ---------- */
 const clock=m=>`${m/60|0}:${String(m%60).padStart(2,'0')}`;
@@ -226,15 +178,15 @@ const LAB={name:'姓名',race:'種族',age:'年齡',job:'職業',quest:'委託',
 function field(d,k,v,lab){const c=cur(),id=d+'.'+k;return`<button class="f ${c.asked[id]||''}" data-q="${id}"><span>${lab||LAB[k]}</span><b>${v?esc(v):'（空白）'}</b></button>`}
 function hud(){$('day').textContent=`第 ${S.day} 天`;$('time').textContent=clock(Math.min(S.t,close()));$('bar').firstChild.style.width=Math.max(0,100*(close()-S.t)/(close()-OPEN))+'%';$('gold').textContent=S.gold;$('rep').textContent=S.rep;$('snd').textContent=S.mute?'靜音':'音效'}
 function draw(enter){
- hud();const c=cur();$('bg').innerHTML=wallArt()+queue(S.q.length-S.i-1)+(S.own.cat?catArt:'');
- $('poster').hidden=!S.wanted;if(S.wanted)$('poster').innerHTML='通緝'+person({...S.wanted,job:''});
+ hud();const c=cur();{const n=S.q.length-S.i-1;$('line').textContent=n>0?`後面還有 ${n} 位`:'最後一位'}
+ $('poster').hidden=!S.wanted;if(S.wanted)$('poster').innerHTML=person('wanted')+'<span>通緝</span>';
  const busyNow=S.phase!=='work'||!c;$('desk').style.visibility=$('say').style.visibility=busyNow?'hidden':'';$('who').innerHTML='';if(busyNow)return;
  $('who').innerHTML=person(c.look);$('who').className='';if(enter){void $('who').offsetWidth;$('who').className='in'}
  talk(S.say||c.say,S.hit);paper();}
 function talk(s,hit){const c=cur();$('say').className=hit?'hit':'';$('say').children[0].textContent=S.who||c.form.name;$('say').children[1].textContent=s}
 function paper(){const c=cur(),f=c.form,T={reg:'就職登記表',quest:'委託承接單',loot:'領賞申請單'}[c.kind];
- let a='';if(c.loot)a=`<button class="tray" data-q="att.count" aria-label="戰利品，${c.loot[1]} 個">${loot(c.loot[0]).repeat(c.loot[1])}</button>`;
- else if(c.letter)a=`<button class="letter" data-q="att.letter"><i class="seal"></i>推薦函：茲推薦 ${esc(c.letter)}</button>`;
+ let a='';if(c.loot)a=`<button class="tray ${c.asked['att.count']||''}" data-q="att.count" aria-label="戰利品，${c.loot[1]} 個">${loot(c.loot[0]).repeat(c.loot[1])}</button>`;
+ else if(c.letter)a=`<button class="letter ${c.asked['att.letter']||''}" data-q="att.letter">推薦函：茲推薦 ${esc(c.letter)}</button>`;
  else a=c.sp&&SPECIAL[c.sp].free?esc(SPECIAL[c.sp].free):S.day===1?'點文件上任一欄，可以當面質疑（花 10 分鐘）':`今天是 ${today()}`;
  $('att').innerHTML=a;
  const ks=c.kind==='reg'?['name','race','age','job']:c.kind==='loot'?['name','job','quest','need']:['name','job','quest','rank'];
@@ -253,8 +205,8 @@ function step(){hud();talk(S.say,S.hit);paper();save();if(S.t>=close()&&!S.late)
 function orb(){const c=cur();if(busy||S.orb||S.day<3)return;S.orb=true;S.t+=20;S.who='水晶球';
  const r=c.sp?{slime:'史萊姆，適性：人類（勉強）',hero:'勇者，疲勞度 100%',dragon:'巨龍，討伐對象就是他自己',demon:'魔王。打字速度意外地快'}[c.sp]:c.kind==='reg'?`種族是${c.look.race}。職業適性：還沒就職，看不出來`:`真正的職業是「${c.real}」`;
  S.hit=c.flaw==='job'||c.flaw==='race';if(S.hit){c.proof=true;c.asked[c.flaw==='job'?'form.job':'form.race']='bad'}S.say=r+'。';snd('orb');step()}
-function stamp(yes){if(busy)return;const c=cur();if(yes&&c.sp==='blank'&&!c.form.job)return fillJob();busy=true;$('arm').className.baseVal='';void $('arm').getBoundingClientRect();$('arm').className.baseVal='go';snd('stamp');
- $('form').insertAdjacentHTML('beforeend',`<div class="mark ${yes?'y':'n'}">${yes?'核准':'駁回'}</div>`);setTimeout(()=>judge(yes),850)}
+function stamp(yes){if(busy)return;const c=cur();if(yes&&c.sp==='blank'&&!c.form.job)return fillJob();busy=true;snd('stamp');
+ $('form').insertAdjacentHTML('beforeend',`<div class="mark ${yes?'y':'n'}">${yes?'核准':'駁回'}</div>`);setTimeout(()=>judge(yes),650)}
 function judge(yes){const c=cur(),n=c.form.name;S.t+=BASE;S.total++;let note='';
  if(c.sp){S.right++;S.gold+=10;S.log.push('ok');const q=SPECIAL[c.sp];S.flags[c.sp]=yes?'y':'n';if(c.sp==='blank'){S.flags.job=yes?c.form.job:'';S.news.push(yes?`本鎮出現全新職業「${c.form.job}」，目前從業人數一人。當事人：「我只是說隨便填……」`:'一名無業青年被公會拒絕就職，轉往隔壁鎮，據說那邊填得更隨便。')}else if(q[yes?'y':'n'])S.news.push(q[yes?'y':'n'])}
  else{const good=yes===!c.flaw;if(good){S.right++;S.gold+=10+(!yes&&c.proof?5:0);S.log.push('ok')}
@@ -272,9 +224,9 @@ function next(){busy=false;S.i++;S.say='';S.hit=false;S.who='';S.orb=false;S.lat
 let onGo;function veil(h,btn,fn,cls=''){$('veil').hidden=false;$('veil').innerHTML=`<div class="sheet" ${cls}>${h}${btn?`<button class="go" id="go">${btn}</button>`:''}</div>`;$('veil').scrollTop=0;onGo=fn;$('go')?.focus({preventScroll:true})}
 const hide=()=>{$('veil').hidden=true;$('veil').innerHTML=''};
 const rules=()=>`<ul>${Object.entries(RULES).filter(([k,r])=>r[0]<=S.day&&!(k==='date'&&S.day===5)).map(([k,r])=>`<li>${r[0]===S.day?'<span class="new">新增　</span>':''}${r[1]}</li>`).join('')}${S.day===5?'<li><span class="new">變更　</span>人手不足，過期的冒險者證照樣受理。</li>':''}</ul>`;
-const want=()=>S.wanted?`<h2>通緝令</h2><div class="want">${person({...S.wanted,job:''})}<p>${S.wanted.race}，綠色亂髮，右臉有疤。慣用假名，證件做得很真。</p></div>`:'';
-function book(){if(busy)return;veil(`<h1>櫃檯規章</h1><p>今天是 ${today()}</p>${rules()}${want()}<h2>種族外觀</h2><p>${RACES.map(r=>`${r}：${LOOKS[r]}`).join('。')}。</p>`,'回到櫃檯',hide)}
-function title(){const go=S.saved;veil(`<svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g transform="translate(-100 -130)">${wallArt()}</g><svg x="10" y="44" width="170" height="196" viewBox="0 0 200 230">${person({race:'獸人',hair:0,hc:'#c8402f',eye:'#2f8a55',job:'盜賊'})}</svg><svg x="420" y="44" width="170" height="196" viewBox="0 0 200 230">${person({race:'史萊姆'})}</svg><svg x="195" y="20" width="210" height="220" viewBox="0 0 200 230">${person({race:'魔族'})}</svg><path d="M0 226h600v14H0z" fill="#c4654b"/></svg><div><h1>勇者公會櫃檯</h1><p>別人在冒險，你在上班。比對文件、質疑可疑的欄位，再蓋下核准或駁回。職業欄寫什麼，他們就真的會變成什麼。</p><p>共五天。信譽歸零就會被開除。</p><button class="go" id="go">${go?`繼續第 ${S.day} 天`:'開始上班'}</button>${go?'<button class="go alt" id="re">從第一天重來</button>':''}</div>`,'',()=>{if(go){S.phase=S.saved;delete S.saved;route()}else{S.phase='morning';route()}},'id="title"');if($('re'))$('re').onclick=()=>{fresh();S.phase='morning';route()};$('go').focus({preventScroll:true})}
+const want=()=>S.wanted?`<h2>通緝令</h2><div class="want">${person('wanted')}<p>人類男性，墨綠色短髮，戴黑色耳環，穿深色鎧甲。慣用假名，證件做得很真。</p></div>`:'';
+function book(){if(busy)return;veil(`<h1>櫃檯規章</h1><p>今天是 ${today()}</p>${rules()}${want()}<h2>種族外觀</h2><ul>${RACES.map(r=>`<li>${r}：${LOOKS[r]}</li>`).join('')}</ul><h2>職業服裝</h2><ul>${JOBS.map(j=>`<li>${j}：${WEAR[j]}</li>`).join('')}</ul>`,'回到櫃檯',hide)}
+function title(){const go=S.saved;veil(`<div class="trio">${person('r1')}${person('w1')}${person('demon')}</div><div><h1>勇者公會櫃檯</h1><p>別人在冒險，你在上班。比對文件、質疑可疑的欄位，再蓋下核准或駁回。職業欄寫什麼，他們就真的會變成什麼。</p><p>共五天。信譽歸零就會被開除。</p><button class="go" id="go">${go?`繼續第 ${S.day} 天`:'開始上班'}</button>${go?'<button class="go alt" id="re">從第一天重來</button>':''}</div>`,'',()=>{if(go){S.phase=S.saved;delete S.saved;route()}else{S.phase='morning';route()}},'id="title"');if($('re'))$('re').onclick=()=>{fresh();S.phase='morning';route()};$('go').focus({preventScroll:true})}
 function morning(){save();draw();veil(`<h1>第 ${S.day} 天</h1>${S.news.length?`<h2>今早的公會日報</h2>${S.news.map(n=>`<p class="news">${esc(n)}</p>`).join('')}`:''}<h2>今日規章</h2>${rules()}${want()}${S.day===1?'<p>每位申請人花 50 分鐘，質疑一次 10 分鐘，17:00 打烊。沒輪到的人會很不高興。</p>':''}${S.day===3?'<p>水晶球到貨了。用一次花 20 分鐘，能看出真正的職業。</p>':''}`,'開門營業',()=>{S.news=[];S.phase='work';hide();save();draw(true)})}
 function night(){const left=S.q.length-S.i,ok=S.log.filter(x=>x==='ok').length,perfect=!left&&ok===S.q.length;S.phase='night';S.nightly={left,ok,n:S.log.length,perfect};S.gold-=40;if(left)S.rep--;if(perfect)S.rep=Math.min(10,S.rep+1);S.i=S.q.length;if(S.rep<=0)return end(true);save();showNight()}
 function showNight(){draw();const n=S.nightly;veil(`<h1>打烊</h1><div class="sum"><span>處理正確</span><b>${n.ok} / ${n.n}</b></div>${n.left?`<div class="sum"><span>沒輪到的人，信譽 −1</span><b>${n.left} 位</b></div>`:''}${n.perfect?'<div class="sum"><span>全對，信譽 +1</span><b>完美</b></div>':''}<div class="sum"><span>房租和晚餐</span><b>−40</b></div><div class="sum"><span>手上金幣</span><b>${S.gold}</b></div>${S.gold<0?'<p>欠公會的錢，公會長說先記帳。</p>':''}${S.day<5?`<h2>下班逛商店</h2>${Object.entries(SHOP).map(([k,s])=>`<button class="shop" data-buy="${k}" ${S.own[k]||S.gold<s[2]?'disabled':''}><span><b>${s[0]}</b><small>${s[1]}</small></span><b>${S.own[k]?'已購買':s[2]+' 金幣'}</b></button>`).join('')}`:''}`,S.day<5?'睡覺，明天見':'看看之後怎麼了',()=>{if(S.day>=5)return end();S.day++;newDay();morning()})}
@@ -295,7 +247,7 @@ $('game').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(b.dataset.buy){S.gold-=SHOP[b.dataset.buy][2];S.own[b.dataset.buy]=1;snd('good');save();showNight()}});
 $('no').onclick=()=>stamp(false);$('ok').onclick=()=>stamp(true);$('orb').onclick=orb;$('book').onclick=$('poster').onclick=book;$('snd').onclick=()=>{S.mute=!S.mute;hud();save()};
 function boot(d){let s=d?.S;const hot=!!s;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
- if(s?.q&&s.phase!=='title'){S=s;if(!hot){S.saved=S.phase;S.phase='title'}}else fresh();
+ if(s?.v===2&&s.q&&s.phase!=='title'){S=s;if(!hot){S.saved=S.phase;S.phase='title'}}else fresh();
  if(S.phase==='title'){draw();title()}else route()}
 const h=window.claude?.hot;h?.snapshot?.(()=>({S:S.saved?{...S,phase:S.saved,saved:undefined}:S}));
 if(h?.ready)h.ready(boot);else boot(h?.data);
