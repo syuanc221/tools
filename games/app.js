@@ -66,9 +66,13 @@
   new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(ring);
   place();requestAnimationFrame(frame);
 
-  // OTHERME 對焦
-  $('focus').addEventListener('click',()=>{
-    const on=$('making').classList.toggle('on');
-    $('focus').setAttribute('aria-pressed',on);$('focus').textContent=on?'模糊':'對焦';
+  // OTHERME 卡片跟著滑鼠傾斜
+  const mk=$('making'),card=mk.querySelector('h2 img');
+  if(!still)mk.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    const b=mk.getBoundingClientRect();
+    card.style.setProperty('--y',((e.clientX-b.left)/b.width-.5)*36+'deg');
+    card.style.setProperty('--x',(.5-(e.clientY-b.top)/b.height)*26+'deg');
   });
+  mk.addEventListener('pointerleave',()=>{card.style.removeProperty('--x');card.style.removeProperty('--y')});
 }
