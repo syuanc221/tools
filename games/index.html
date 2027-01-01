@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoona 的遊戲｜點開就能玩的網頁遊戲</title>
+<meta name="description" content="Yoona 做過的所有遊戲：市長大人、包租物語、貓指名俱樂部、秘法雙橋、星語仙境。手機、電腦打開瀏覽器就能玩，不用下載。">
+<meta name="theme-color" content="#f4f6f9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yoona 的遊戲">
+<meta property="og:description" content="我做過的遊戲都在這裡。打開瀏覽器就能玩，不用下載。">
+<!-- 網址確定後補上：canonical、og:url、og:image（img/og.jpg 的完整網址） -->
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@1&family=Noto+Sans+TC:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Yoona 的遊戲","inLanguage":"zh-Hant","author":{"@type":"Person","name":"Yoona"},
+"mainEntity":{"@type":"ItemList","itemListElement":[
+{"@type":"ListItem","position":1,"item":{"@type":"VideoGame","name":"市長大人","url":"https://mayor.off-office.co/","genre":"城市經營","gamePlatform":"Web browser"}},
+{"@type":"ListItem","position":2,"item":{"@type":"VideoGame","name":"包租物語","alternateName":"Landlord Story","url":"https://landlord.off-office.co/","genre":"模擬經營","gamePlatform":"Web browser"}},
+{"@type":"ListItem","position":3,"item":{"@type":"VideoGame","name":"貓指名俱樂部","alternateName":"Purr Club","url":"https://purr.off-office.co/","genre":"模擬經營","gamePlatform":"Web browser"}},
+{"@type":"ListItem","position":4,"item":{"@type":"VideoGame","name":"秘法雙橋","alternateName":"SPELLBRIDGE","url":"https://spellbridge.off-office.co/","genre":"卡牌對戰","gamePlatform":"Web browser"}},
+{"@type":"ListItem","position":5,"item":{"@type":"VideoGame","name":"星語仙境","alternateName":"Starwhisper","url":"https://ro.off-office.co/","genre":"MMORPG","gamePlatform":"Web browser"}}
+]}}
+</script>
+</head>
+<body>
+
+<nav class="top" aria-label="主選單"><div class="bar">
+  <a class="brand" href="#top"><img src="icon.svg" alt="" width="28" height="28"><span>Yoona 的遊戲</span></a>
+  <div class="links"><a href="#games">全部遊戲</a><a href="#making">製作中</a><a href="#contact">聯絡</a></div>
+  <a class="btn primary small" href="#games">開始玩<span class="go"><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
+</div></nav>
+
+<header class="hero" id="top"><div class="frame">
+  <div class="body">
+    <p class="status"><i></i>5 款可以玩</p>
+    <h1>Yoona 的遊戲</h1>
+    <p class="lead">我做過的遊戲都在這裡。打開瀏覽器就能玩，不用下載。</p>
+    <div class="actions">
+      <a class="btn primary" href="#games">看全部遊戲</a>
+      <button class="btn ghost" id="pick" type="button">幫我挑一款</button>
+    </div>
+  </div>
+  <a class="float" id="float" href="https://landlord.off-office.co/" target="_blank" rel="noopener">
+    <img id="fImg" src="img/landlord.jpg" alt="" width="1000" height="568">
+    <span class="row" aria-live="polite"><span><b id="fName">包租物語</b><small id="fSub">模擬經營</small></span>
+    <span class="go"><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span></span>
+  </a>
+</div></header>
+
+<main>
+<section id="games">
+  <div class="head"><h2>五款 <em>games</em>，點開就玩</h2><p>手機、平板、電腦都可以。</p></div>
+  <div class="grid">
+
+    <article class="card big">
+      <img src="img/mayor.jpg" alt="市長大人：從空中看整座小島，滿滿的大樓、農田和捷運" width="1200" height="667">
+      <div class="in"><h3><a href="https://mayor.off-office.co/" target="_blank" rel="noopener">市長大人</a></h3>
+      <p>蓋一座會長大的小島。島民會上學、戀愛、慢慢變老，你負責讓他們過得好。</p>
+      <div class="meta"><span>3D 城市經營</span><a class="more" href="https://mayor.off-office.co/about/" target="_blank" rel="noopener">遊戲介紹</a></div></div>
+    </article>
+
+    <article class="card">
+      <img src="img/landlord.jpg" alt="包租物語：街區裡一棟棟可以買下的房子" width="1000" height="568" loading="lazy">
+      <div class="in"><h3><a href="https://landlord.off-office.co/" target="_blank" rel="noopener">包租物語</a></h3>
+      <p>買房、整理、選租客，當個包租公。</p>
+      <div class="meta"><span>模擬經營</span><a class="more" href="https://landlord.off-office.co/about.html" target="_blank" rel="noopener">遊戲介紹</a></div></div>
+    </article>
+
+    <article class="card">
+      <img src="img/purr.jpg" alt="貓指名俱樂部：五隻貓咪坐在吧台後面" width="1000" height="510" loading="lazy">
+      <div class="in"><h3><a href="https://purr.off-office.co/" target="_blank" rel="noopener">貓指名俱樂部</a></h3>
+      <p>客人會指名喜歡的貓。一個人玩，或找朋友一起開店，最多 4 人。</p>
+      <div class="meta"><span>貓咪經營</span></div></div>
+    </article>
+
+    <article class="card">
+      <img src="img/spellbridge.jpg" alt="秘法雙橋：河流兩岸的魔法塔和兩座橋" width="910" height="338" loading="lazy">
+      <div class="in"><h3><a href="https://spellbridge.off-office.co/" target="_blank" rel="noopener">秘法雙橋</a></h3>
+      <p>用 8 張卡組一副牌，過橋攻塔。可以開房間跟朋友即時對打。</p>
+      <div class="meta"><span>卡牌對戰</span><a class="more" href="https://spellbridge.off-office.co/home" target="_blank" rel="noopener">遊戲介紹</a></div></div>
+    </article>
+
+    <article class="card">
+      <div class="logo"><img src="img/star.svg" alt="" width="64" height="64"></div>
+      <div class="in"><h3><a href="https://ro.off-office.co/" target="_blank" rel="noopener">星語仙境</a></h3>
+      <p>朋友專屬的仙境傳說。一鍵三轉練到 200 級，直接跟朋友 PvP。</p>
+      <div class="meta"><span>多人線上</span></div></div>
+    </article>
+
+  </div>
+</section>
+
+<section id="making">
+  <div class="head"><h2>還在 <em>making</em></h2><p>還沒開放，做好會移到上面。</p></div>
+  <ul class="list">
+    <li><img src="img/otherme.jpg" alt="" width="600" height="338" loading="lazy"><div><h3>OTHERME</h3><p>捏一個你想成為的人，五官、髮型、穿搭都自己決定。</p></div><span class="tag">製作中</span></li>
+    <li><div class="ph" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 37c9 3.500 23 3.500 32 0M13 36l8-22c1.200-3.200 4.500-5 8-4.500l3 .5-3.500 3.500L35 36M16 29c5 1.800 11.500 1.800 16.500 0"/></svg></div><div><h3>霧林魔女</h3><p>在森林小屋採藥、熬藥，每個選擇都會讓你變得善良或邪惡。</p></div><span class="tag">企劃中</span></li>
+  </ul>
+</section>
+
+<section class="cta" id="contact">
+  <h2>想一起 <em>play</em> 嗎？</h2>
+  <p>玩到問題、有想法，或想找我合作，都可以寫信給我。</p>
+  <a class="btn primary" href="mailto:hello@off-office.co">hello@off-office.co</a>
+</section>
+</main>
+
+<footer><span>© Yoona</span><span>星語仙境是朋友之間自己架的私人伺服器，Ragnarok Online 的素材版權屬於 Gravity。</span></footer>
+
+<script>
+{
+  // 幫我挑一款：換掉右下角那張卡，不會跟上一款重複
+  const G=[...document.querySelectorAll('.card')].map(c=>({
+    name:c.querySelector('h3').textContent,url:c.querySelector('h3 a').href,
+    sub:c.querySelector('.meta span').textContent,img:c.querySelector('img').getAttribute('src'),logo:!!c.querySelector('.logo')}));
+  const $=i=>document.getElementById(i);
+  let now=1;
+  $('pick').addEventListener('click',()=>{
+    now=(now+1+Math.floor(Math.random()*(G.length-1)))%G.length;
+    const g=G[now],f=$('float');
+    f.href=g.url;$('fName').textContent=g.name;$('fSub').textContent=g.sub;
+    $('fImg').src=g.img;f.classList.toggle('is-logo',g.logo);
+    f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');
+    f.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+}
+</script>
+</body>
+</html>

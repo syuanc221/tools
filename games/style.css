@@ -1,0 +1,103 @@
+/* 沿用星語仙境官網的版型：大圓角主視覺、白色膠囊導覽列、灰藍底白卡片、黑色膠囊按鈕 */
+:root{--bg:#f4f6f9;--card:#fff;--ink:#18171c;--muted:#6b6771;--line:#e4e6ec;--sky:#dceaf3;--soft:#eef1f6;
+  --sans:"Geist","PingFang TC","Noto Sans TC",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:0}
+.arw{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+nav.top{position:sticky;top:26px;z-index:30;padding:0 32px;height:0}
+.bar{display:flex;align-items:center;gap:8px;max-width:1040px;height:58px;margin:0 auto;padding:0 6px 0 14px;border-radius:999px;
+  background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 6px 24px rgba(20,14,40,.10),0 0 0 1px rgba(20,14,40,.04)}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;font-weight:500;white-space:nowrap}
+.links{display:flex;gap:2px;font-size:15px}
+.links a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:#4a4750}
+.links a:hover{background:var(--soft);color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font:500 16px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:transform .12s,background .12s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:#2f2d35}
+.btn.small{height:46px;padding:0 6px 0 18px;font-size:15px}
+.go{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink)}
+
+.hero{max-width:1280px;margin:0 auto;padding:14px 14px 0}
+.frame{position:relative;min-height:780px;border-radius:30px;overflow:hidden;background:var(--sky) url("img/hero.jpg") center 345px/max(100%,960px) auto no-repeat}
+.body{display:flex;flex-direction:column;align-items:center;text-align:center;padding:124px 24px 0}
+.status{display:flex;align-items:center;gap:10px;padding:5px 15px 5px 12px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid #fff;font-size:14px}
+.status i{width:9px;height:9px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 4px rgba(47,191,113,.2)}
+h1{margin-top:16px;font-size:clamp(44px,7vw,88px);font-weight:300;line-height:1.15;letter-spacing:.01em}
+.lead{margin:10px 0 24px;font-size:19px;color:#3e3b45;text-wrap:balance}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.float{position:absolute;right:18px;bottom:18px;width:290px;padding:8px;border-radius:22px;background:#fff;box-shadow:0 16px 40px rgba(20,14,40,.2)}
+.float img{width:100%;height:140px;object-fit:cover;border-radius:15px}
+.float.is-logo img{object-fit:contain;padding:36px;background:#0b0d16 url("img/starwhisper.jpg") center/cover}
+.float .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px 2px 8px}
+.float b{display:block;font-weight:500;line-height:1.35}
+.float small{display:block;font-size:13px;color:var(--muted)}
+.float .go{background:var(--ink);color:#fff}
+.pop{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{transform:translateY(10px) scale(.97)}}
+
+main,footer{max-width:1040px;margin:0 auto}
+section{padding-top:110px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 32px;flex-wrap:wrap;margin-bottom:26px}
+h2{font-size:clamp(32px,4.4vw,44px);font-weight:400;line-height:1.2;letter-spacing:-.01em}
+.head p{color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;padding:8px;border-radius:24px;background:var(--card);border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.card>img,.logo{width:100%;height:170px;object-fit:cover;border-radius:17px;background:var(--soft)}
+.card.big{grid-column:span 2;grid-row:span 2}
+.card.big>img{height:auto;flex:1 1 380px}
+.logo{display:grid;place-items:center;background:#0b0d16 url("img/starwhisper.jpg") center/cover}
+.in{display:flex;flex-direction:column;flex:1;gap:6px;padding:16px 10px 8px}
+.card.big .in{flex:none;padding:20px 14px 10px}
+h3{font-size:19px;font-weight:500;line-height:1.35}
+.big h3{font-size:26px;font-weight:400}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:24px}
+.card h3 a:focus-visible{outline:0}
+.card:has(h3 a:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.in p{text-wrap:pretty;font-size:15px;color:var(--muted);max-width:34em}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;min-height:52px}
+.meta span,.tag{padding:3px 11px;border-radius:999px;background:var(--soft);font-size:13px;white-space:nowrap}
+.more{position:relative;z-index:1;display:flex;align-items:center;min-height:44px;padding:0 4px;font-size:14px;text-decoration:underline;text-decoration-color:#b9bcc7;text-underline-offset:4px;white-space:nowrap}
+.more:hover{text-decoration-color:currentColor}
+
+.list{list-style:none;border-radius:24px;background:#fff;border:1px solid var(--line);padding:0 20px}
+.list li{display:grid;grid-template-columns:132px minmax(0,1fr) auto;align-items:center;gap:20px;padding:18px 0}
+.list li+li{border-top:1px solid var(--line)}
+.list img,.ph{width:132px;height:84px;object-fit:cover;border-radius:14px}
+.ph{display:grid;place-items:center;background:var(--soft)}
+.ph svg{width:44px;fill:none;stroke:#77737c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.list p{font-size:15px;color:var(--muted)}
+
+.cta{margin-top:110px;padding:96px 24px;border-radius:30px;text-align:center;color:#fff;background:linear-gradient(rgba(12,13,24,.5),rgba(12,13,24,.68)),#1b1e2c url("img/night.jpg") center/cover}
+.cta p{margin:10px 0 26px;color:rgba(255,255,255,.9);text-wrap:balance}
+.cta .btn{background:#fff;border-color:#fff;color:var(--ink)}
+.cta .btn:hover{background:#ecedf2}
+footer{display:flex;justify-content:space-between;gap:6px 32px;flex-wrap:wrap;padding:32px 4px 44px;font-size:13px;color:var(--muted)}
+
+@media (hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px -18px rgba(20,14,40,.28)}.btn.ghost:hover{background:#f6f7fa}}
+@media (max-width:1080px){main,footer{margin:0 20px}}
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  nav.top{top:18px;padding:0 18px}.links{display:none}
+  .hero{padding:8px 8px 0}.frame{min-height:740px;border-radius:26px;background-size:auto 430px;background-position:40% bottom}
+  .body{padding:106px 20px 0}.lead{font-size:17px}
+  .float{left:12px;right:12px;bottom:12px;width:auto}
+  main,footer{margin:0 16px}section{padding-top:80px}.cta{margin-top:80px;padding:72px 20px}
+  .card.big,.card{grid-column:1/-1}.card>img,.logo{height:200px}.card.big>img{flex:none;height:220px}
+  .list{padding:0 14px}.list li{grid-template-columns:88px minmax(0,1fr);gap:4px 14px;align-items:start}
+  .list img,.ph{width:88px;height:72px;grid-row:span 2}.tag{justify-self:start;margin-top:4px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
