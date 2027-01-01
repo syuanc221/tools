@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>勇者公會櫃檯</title>
-<meta name="claude:search" content="第一人稱的櫃檯審核遊戲。玩家是勇者公會的櫃檯人員，比對申請書、冒險者證與水晶球，替排隊的冒險者蓋下核准或駁回，共五天，有隔日新聞與多種結局。畫面是白色簡約介面，搭配寫實精緻的 3D 角色立繪。A Papers, Please style fantasy guild receptionist game in Traditional Chinese.">
+<meta name="claude:search" content="第一人稱的櫃檯審核遊戲。玩家是勇者公會的櫃檯人員，比對申請書、冒險者證與水晶球，替排隊的冒險者蓋下核准或駁回。共五天，常客有好感度，下班後可以約一個人見面，有隔日新聞與專屬結局。畫面是白色簡約介面，搭配寫實精緻的 3D 角色立繪。A Papers, Please style fantasy guild receptionist game in Traditional Chinese.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
 <style>
 :root{--ink:#1c1b1f;--mute:#6d6a72;--line:#e3e0e4;--tint:#f5f3f5;--red:#c42847;--stage:#ddd6de}
@@ -24,7 +24,7 @@ b{font-weight:500}
 #scene::before{content:"";position:absolute;left:50%;bottom:0;width:min(78%,420px);height:88%;transform:translateX(-50%);border-radius:999px 999px 0 0;background:linear-gradient(#fff,#f1ecf1)}
 #who{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:calc(100% - 6px);max-height:600px;aspect-ratio:3/4}
 #who img{width:100%;height:100%;display:block;object-fit:contain;object-position:bottom}
-#who img,.trio img{-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
+#who img,.trio img,.date img{-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
 #who.in{animation:in .5s ease-out}#who.out{opacity:0;transition:opacity .35s}
 @keyframes in{from{opacity:0;transform:translateX(-46%)}}
 #line{position:absolute;top:10px;left:max(16px,calc(50% - 400px));font-size:14px;color:var(--mute);z-index:2}
@@ -63,7 +63,7 @@ b{font-weight:500}
 #veil{position:absolute;inset:0;z-index:10;background:#fff;display:grid;place-items:center;overflow:auto;padding:24px 20px}
 #veil[hidden]{display:none}
 .sheet{width:min(520px,100%)}
-.sheet h1{font-weight:300;font-size:clamp(32px,8vw,44px);line-height:1.15;margin:0 0 12px}.sheet h2{font-size:14px;font-weight:400;color:var(--mute);margin:24px 0 4px}
+.sheet h1{font-weight:300;font-size:clamp(32px,8vw,44px);line-height:1.15;margin:0 0 12px}.date~h1{margin-top:28px}.sheet h2{font-size:14px;font-weight:400;color:var(--mute);margin:24px 0 4px}
 .sheet p{margin:8px 0}.sheet ul{margin:0;padding:0;list-style:none}.sheet li{padding:7px 0;border-bottom:1px solid var(--line)}
 .sheet .new{color:var(--red);font-weight:500}
 .news{border-bottom:1px solid var(--line);padding:8px 0;margin:0!important}
@@ -77,6 +77,17 @@ input{font:400 22px "Noto Sans TC",sans-serif;width:100%;min-height:54px;padding
 .sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.sug button{background:var(--tint);min-height:44px;padding:0 16px;border-radius:22px}
 .trio{display:flex;justify-content:center;align-items:flex-end;height:min(44vh,360px);margin-bottom:20px;border-radius:16px;overflow:hidden;background:linear-gradient(#f4f0f4,#d6cdd8)}
 .trio img{height:96%;margin:0 -13%}.trio img:nth-child(2){height:100%;z-index:1}
+#roster{position:absolute;top:36px;left:max(16px,calc(50% - 400px));min-width:60px;height:44px;border-radius:22px;background:#fff;font-size:14px;z-index:2}
+#say b i{font-style:normal;color:var(--red);margin-left:8px;font-weight:400}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.pick button{background:var(--tint);border-radius:12px;overflow:hidden;padding-bottom:8px;line-height:1.35}
+.pick img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 0;display:block}
+.pick small,.reg small{display:block;font-size:13px;color:var(--mute)}.pick button:disabled{opacity:.45;cursor:default}
+.date{height:min(42vh,340px);display:flex;justify-content:center;background:linear-gradient(#f4f0f4,#d6cdd8);border-radius:16px;overflow:hidden;margin-bottom:18px}
+.date img{height:100%}.up{color:var(--red);font-size:14px}
+.reg{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.reg img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 0;background:var(--tint);flex:none}
+.reg div{flex:1}.reg u{display:block;height:3px;background:var(--line);margin-top:6px;text-decoration:none}.reg u i{display:block;height:100%;background:var(--red)}
 @media(max-height:690px){.f{min-height:32px}#acts button{min-height:46px}#acts{margin-top:8px}#desk{padding-bottom:10px}#scene{min-height:150px}}
 @media(max-width:420px){#acts{gap:6px}#acts button{padding:0 10px}#hud{gap:4px 10px}.doc{padding:8px}.top .f b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
@@ -85,7 +96,7 @@ input{font:400 22px "Noto Sans TC",sans-serif;width:100%;min-height:54px;padding
 <body>
 <div id="game">
   <div id="hud"><span id="day"></span><div id="clock"><b id="time"></b><div id="bar"><i></i></div></div><span>金幣 <b id="gold"></b></span><span>信譽 <b id="rep"></b></span><button id="snd" aria-label="音效開關"></button></div>
-  <div id="scene"><span id="line"></span><button id="poster" aria-label="查看通緝令" hidden></button><div id="who"></div>
+  <div id="scene"><span id="line"></span><button id="roster">名冊</button><button id="poster" aria-label="查看通緝令" hidden></button><div id="who"></div>
     <div id="say" aria-live="polite"><b></b><p></p></div></div>
   <div id="desk"><div id="att"></div><div id="docs"></div>
     <div id="acts"><button id="no">駁回</button><button id="orb">水晶球<small>20 分</small></button><button id="book">規章<small>免費</small></button><button id="ok">核准</button></div>
@@ -131,6 +142,29 @@ const SPECIAL={
   y:'赤龍格蘭已遭赤龍格蘭討伐成功，雙方都表示過程愉快，獎金已領。',n:'赤龍格蘭申訴遭到歧視，在公會屋頂靜坐，屋頂撐不太住。'},
  demon:{name:'魔王',say:'聽說這裡職業隨便填都會真的就職。那我要當「公會櫃檯」。',form:{race:'魔族',age:'1,204',job:'公會櫃檯'},free:'公會長備註：規章上找不到拒絕的理由，也找不到答應的勇氣。',y:'',n:''}};
 
+/* ---------- 好感度 ----------
+ hi：熟了之後的招呼　a：第一次見面 [場景, 討喜的回答, 普通的回答, 討喜反應, 普通反應]　b：第二次見面　end：專屬結局 */
+const HEART={
+w1:{hi:'今天特地挑了你這一排。……只是剛好比較短。',a:['羅恩坐在公會後門擦劍，旁邊放著兩杯熱茶。「多買了一杯。」他停了一下。「你每天蓋那麼多章，手不痠嗎？」','「痠。所以這杯我收下了。」','「還好，習慣了。」','他把茶推過來，耳朵有點紅。','他點點頭，默默把茶也喝了。'],b:'羅恩送你回家，一路走在靠馬車的那一側。到門口他才說：「我的委託其實早就夠升階了。升了就要換窗口。」',end:'羅恩放棄升階，繼續排你這一排。公會長問理由，他寫了四個字：「私人因素」。今天的茶還是兩杯。'},
+w2:{hi:'聞到你今天中午吃什麼了。下次也找我。',a:['巴爾克抱著一整隻烤雞在門口等。「慶祝任務成功！分你，腿給你。」','「那你吃什麼？一人一隻腿。」','「謝謝，我不餓。」','他的耳朵豎得筆直，尾巴把花盆掃倒了。','他的耳朵垂下來，把雞吃完了，包括骨頭。'],b:'巴爾克帶你到屋頂看月亮。「狼族帶人看月亮是有意思的。」他想了很久。「我忘記是什麼意思了。反正是好的那種。」',end:'巴爾克終於想起帶人看月亮是什麼意思，隔天一早衝進公會，在一整排人面前告訴你。你蓋了核准。'},
+m1:{hi:'又過了一天嗎。見到你才有感覺。',a:['希爾在噴水池邊坐著。「人類一天只有二十四小時，你分八小時給櫃檯。」他真心困惑。「為什麼？」','「因為會遇到你這種客人。」','「因為要付房租。」','他笑了。據說精靈大約十年才這樣笑一次。','他思考了一下房租，思考到天黑。'],b:'希爾給你看一本手帳，三百年只寫了十幾頁。最新一頁是這星期，每天都有字。',end:'希爾的手帳開始一天寫一頁。他說以前覺得時間很多，現在覺得不太夠用，語氣聽起來很高興。'},
+m2:{hi:'你今天蓋章歪了兩度。……我只是剛好看到。',a:['諾亞在圖書館佔了兩個位子。「你們的表格有十一個設計錯誤，我列好了。」他推了推眼鏡。「你要看嗎？」','「要。坐過去一點，一起改。」','「你可以投意見箱。」','他愣住，把列好的紙拿反了。','「意見箱是第十二個錯誤。」'],b:'諾亞把新版表格交給你，每一欄都改得很好。最下面多了一行小字：「承辦人明晚是否有空」。',end:'你在那一欄寫了「有」。諾亞看了很久，推了三次眼鏡，然後說這是他收過填得最正確的一張表。'},
+m3:{hi:'這排居然要等。……你在，我就等一下。',a:['薇拉裹著三條毯子坐在壁爐前。「龍族不怕冷。」她打了個噴嚏。「我是在試毯子。」','「那我幫妳試第四條。」','「要幫妳叫醫生嗎？」','她把毯子掀開一角，看著火說：「只是測試。」','「不用。」她又打了一個噴嚏。'],b:'薇拉給你一枚溫熱的鱗片。「放口袋，冬天用。」過了一會兒又補一句：「龍不會隨便給人這個。規章上應該有寫。」',end:'你查遍規章，沒有那一條。薇拉說那就加上去，第一條例子寫你的名字。今年冬天你的手一直是暖的。'},
+p1:{hi:'願你今天少遇到一點奧客。我也會盡量不當奧客。',a:['賽門在酒館角落跟人打牌，看到你立刻把牌藏進袖子。「我在……替他們祈禱。」','「那下一把也替我祈禱。」','「我什麼都沒看到。」','他笑到咳嗽，把椅子拉開讓你坐下。','「願神保佑你的視力。」他鬆了一口氣。'],b:'賽門把這個月贏來的錢都捐給了孤兒院，只留一枚銅板。「這枚留著跟你賭。賭你明天還會來找我。」',end:'賽門賭贏了，而且天天贏。他把那枚銅板穿了線送給你，說這輩子就打算靠這一把。'},
+p2:{hi:'啊，是你！太好了，我又排錯排，可是這次排對了。',a:['艾莉絲在公會門口轉了三圈。「我要去教堂……教堂是不是搬家了？」教堂就在她身後。','「我帶妳走，慢慢走。」','「在妳後面。」','她跟在你旁邊，明明到了也沒有停下來。','「喔！」她轉身，走進了隔壁的麵包店。'],b:'艾莉絲畫了一張地圖給你，全鎮只標了一個地方，是你的櫃檯。「只要記得這裡，我就不會迷路了。」',end:'艾莉絲還是每天迷路，但總是在你下班的時候剛好迷路到公會門口。一次也沒有走錯過。'},
+r1:{hi:'別誤會，是別排人太多。',a:['庫洛蹲在牆上，丟給你一個錢包。「你的。掉在櫃檯下面。」裡面一毛沒少，還多了一顆糖。','「糖也是我掉的嗎？」','「下次我會小心。」','「……你管它。」他的耳朵轉開了，人沒有走。','「最好是。」他跳下牆，走得很慢。'],b:'你下班晚了，巷子很黑。走到家門口才發現，屋頂上有個影子跟了一路。「順路。」庫洛說。他家在反方向。',end:'庫洛在你家窗台放了一個碗，說是給貓的。你問什麼貓。他不說話，耳朵紅了，然後從窗戶進來吃晚餐。'},
+r2:{hi:'你昨晚十一點才熄燈。……職業病，別介意。',a:['莎夏坐到你對面。「全鎮的祕密我都知道，只有你查不到。」她攪著咖啡。「你沒有祕密嗎？」','「有，妳坐近一點我就說。」','「我很普通。」','她把椅子挪近，第一次沒有拿出筆記本。','「普通人才不會這樣說。」她記了下來。'],b:'莎夏把一疊紙推給你，是她寫的你的檔案。喜歡的早餐、走路的習慣，最後一頁寫著：「不出售」。',end:'莎夏在檔案上新增一筆：「關係：確認中」。一週後她把「確認中」劃掉，沒有告訴任何人，只給你看。'},
+a1:{hi:'帶了薄荷。放你桌上，提神。',a:['伊凡在公會後院種東西，土裡插著小牌子，上面寫著你的名字。「……是品種名。」他說。','「那我每天來澆我自己。」','「這是什麼植物？」','他遞水壺給你，過了很久才想起要放手。','他講了四十分鐘，是他一年份的話。'],b:'那株植物開花了，很小的白花。伊凡沒有摘，只說：「它認得你的腳步聲。」你問真的假的。他說：「我認得。」',end:'後院慢慢長成一片白花，公會長以為是公款種的。伊凡每天早上第一個到，說是來澆水，壺裡常常沒有水。'},
+a2:{hi:'排隊的時候睡著了……夢到輪到我，就醒了。',a:['尤里靠在公會的長椅上睡著，鹿角上停了兩隻鳥。他睜開一隻眼：「位子還有一半。」','坐下來，一起睡到打烊鐘響。','「小心著涼。」','醒來的時候，他的外套蓋在你身上。','「嗯。」他又睡著了，鳥多了一隻。'],b:'尤里說龍族一睡可以睡一百年。「本來今年要去睡的。」他打了個哈欠。「先不要好了。會錯過你。」',end:'尤里取消了百年長眠，改成每天在你旁邊的長椅午睡。他說這樣醒來比較划算。'},
+a3:{hi:'嗨嗨！我一路跑過來的，有沒有很準時！',a:['芬妮塞給你一把弓。「射一箭！壓力就沒了！靶子我畫好了。」靶子上是公會長的臉。','「借我十支箭。」','「這樣不太好吧。」','她笑到蹲下，站到你背後教你怎麼瞄準。','她在靶子上加了鬍子。「現在不是他了！」'],b:'芬妮射中了夜市的大獎，是一隻很醜的玩偶。她猶豫三秒就塞給你。「我最喜歡的給你，你就要常常想到我喔！」',end:'那隻很醜的玩偶坐在櫃檯上，成了公會吉祥物。芬妮每次來都先跟它打招呼，再跟你打，後面那個比較久。'},
+blank:{hi:'我來了！今天的表我自己填完了，想給你看。',a:['小隨坐在公會階梯上。「你幫我填職業的時候，有想過嗎？還是真的隨便？」','「想過，才那樣填的。」','「真的隨便。」','他把那張表折好，收進胸前的口袋。','「那你手氣不錯。」他笑得很開心。'],b:'小隨說，以前什麼都填不出來，是因為覺得怎樣都好。「現在有一欄我想自己填了。」他沒有說是哪一欄。',end:'小隨交來一張新的表，只有一欄：「想待在誰旁邊」。這次他沒有請你幫忙，自己寫好了。'},
+hero:{hi:'別叫我勇者。今天只是亞倫。',a:['亞倫坐在田埂上，第一次沒有帶劍。「大家都問我什麼時候去打魔王。」他看著你。「你怎麼不問？」','「我想問你晚餐吃了沒。」','「那，什麼時候去？」','他看了你很久，說：「還沒。」聲音有點啞。','他嘆氣：「……下週。」'],b:'亞倫煮了馬鈴薯湯，有點焦。他說救過很多人，第一次有人等他吃飯。',end:'亞倫的劍現在拿來撐瓜棚。有人來求他拯救世界，他說要先問過你，而你們正在吃晚餐。'},
+demon:{end:'魔王把椅子搬到你的窗口旁邊。「征服世界要三百年，學會你泡的茶只花了一個晚上。」他頓了頓。「……明天還能坐這裡嗎？」你在他的班表上蓋了核准。'}};
+const LV=[[8,'在意'],[5,'熟識'],[2,'面熟'],[0,'點頭之交'],[-99,'有點尷尬']],aff=id=>S.aff[id]||0,lv=id=>LV.find(l=>aff(id)>=l[0])[1];
+const who=id=>CAST[id]?CAST[id][0]:SPECIAL[id].name;
+const MEM={ok:['上次很順利，謝謝你。今天也麻煩了。','又見面了。上次多虧你。'],mercy:['上次你放我一馬，我一直記得。'],unfair:['上次我的文件明明沒問題……今天看仔細一點好嗎。'],caught:['上次被你看穿了。你眼睛真利。'],cold:['上次被你駁回，我回去重新檢查過了。']};
+const REACT={ok:['謝了，改天見。','辛苦了。'],mercy:['咦，真的可以？……謝謝你。'],unfair:['咦？我哪裡寫錯了？'],caught:['好吧，瞞不過你。'],cold:['好吧，我回去看看哪裡有問題。']},GAIN={ok:2,mercy:3,unfair:-2,caught:1,cold:0};
+
 /* ---------- 圖 ---------- */
 const person=id=>`<img src="cast/${id}.webp" alt="" draggable="false">`;
 for(const id of IDS.concat(EXTRA))new Image().src=`cast/${id}.webp`;
@@ -142,7 +176,7 @@ function make([kind,flaw],used){
  if(SPECIAL[kind]){const q=SPECIAL[kind],c={kind:'reg',sp:kind,look:kind,say:q.say,asked:{},form:kind==='dragon'?{name:q.name,job:'龍',quest:'討伐赤龍格蘭',rank:'S'}:{name:q.name,...(q.form||{race:'人類',age:'22',job:''})}};
   if(kind==='dragon'){c.kind='quest';c.card={name:q.name,race:'巨龍',job:'龍',rank:'S',date:fmt(999,1,1),look:kind};c.letter=q.name}return c}
  if(kind==='back'){const b=SPECIAL.blank,j=S.flags.job||'無業';return{kind:'quest',look:'blank',asked:{},real:j,say:S.flags.job?`是你！上次隨便填的「${j}」……我居然真的就職了。今天來接第一份委託！`:'上次被你駁回了，隔壁鎮幫我辦了證。職業欄他們也隨便填。',form:{name:b.name,job:j,quest:'尋找走失的貓',rank:'F'},card:{name:b.name,race:'人類',job:j,rank:'F',date:fmt(313,4,11),look:'blank'}}}
- const fit=IDS.filter(i=>!used.has(i)&&(flaw!=='age'||CAST[i][2]==='人類')&&(flaw!=='race'||CAST[i][2]!=='人類')),least=Math.min(...fit.map(i=>S.seen[i]||0)),id=pick(fit.filter(i=>(S.seen[i]||0)===least)),[cn,typo,race0,real0]=CAST[id];
+ const fit=IDS.filter(i=>!used.has(i)&&(flaw!=='age'||CAST[i][2]==='人類')&&(flaw!=='race'||CAST[i][2]!=='人類')),least=Math.min(...fit.map(i=>S.seen[i]||0)),id=kind!=='reg'&&flaw!=='wanted'&&fit.includes(S.date)?S.date:pick(fit.filter(i=>(S.seen[i]||0)===least)),[cn,typo,race0,real0]=CAST[id];
  const name=flaw==='wanted'?pick(ALIAS):cn;if(flaw!=='wanted'){used.add(id);S.seen[id]=(S.seen[id]||0)+1}
  if(kind==='reg'){let race=race0,age=String(race==='人類'?20+R()*12|0:race==='獸人'?25+R()*20|0:120+R()*300|0);
   if(flaw==='age')age=String(pick([312,999,1024]));
@@ -159,13 +193,14 @@ function make([kind,flaw],used){
  if(flaw==='name')c.card.name=typo;
  if(flaw==='date'||kind==='old')c.card.date=pick([fmt(311,8,20),fmt(312,4,2),fmt(312,3,28)]);
  if(flaw==='photo')c.card.look=pick(IDS.filter(i=>i!==id&&CAST[i][2]===race0));
+ if(flaw!=='wanted'){const m=S.mem[id];if(aff(id)>=5&&flaw)c.say='跟你就不瞞了……我今天的文件有點問題，你看一下。';else if(aff(id)>=5)c.say=HEART[id].hi;else if(m)c.say=pick(MEM[m])}
  return c}
-function newDay(){S.t=OPEN;S.i=0;S.log=[];S.shield=!!S.own.cat;S.orb=false;S.done='';S.say='';S.phase='morning';
+function newDay(){S.today=[];S.scene=null;S.t=OPEN;S.i=0;S.log=[];S.shield=!!S.own.cat;S.orb=false;S.done='';S.say='';S.phase='morning';
  S.wanted=S.day>=4;
  const used=new Set,p=PLAN[S.day].slice(),sp=p.map((x,i)=>SPECIAL[x[0]]?i:-1).filter(i=>i>=0),rest=shuf(p.filter((x,i)=>i&&!sp.includes(i)));
  S.q=p.map((x,i)=>!i||sp.includes(i)?x:rest.shift()).map(x=>make(x,used));
 }
-const fresh=()=>{S={v:2,seen:{},day:1,gold:30,rep:5,own:{},flags:{},news:[],right:0,total:0,phase:'title',mute:S?.mute||false};newDay();S.phase='title'};
+const fresh=()=>{S={v:2,seen:{},aff:{},mem:{},met:{},date:'',day:1,gold:30,rep:5,own:{},flags:{},news:[],right:0,total:0,phase:'title',mute:S?.mute||false};newDay();S.phase='title'};
 const close=()=>CLOSE+(S.own.coffee?40:0),cur=()=>S.q[S.i],save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------- 音效 ---------- */
@@ -183,7 +218,7 @@ function draw(enter){
  const busyNow=S.phase!=='work'||!c;$('desk').style.visibility=$('say').style.visibility=busyNow?'hidden':'';$('who').innerHTML='';if(busyNow)return;
  $('who').innerHTML=person(c.look);$('who').className='';if(enter){void $('who').offsetWidth;$('who').className='in'}
  talk(S.say||c.say,S.hit);paper();}
-function talk(s,hit){const c=cur();$('say').className=hit?'hit':'';$('say').children[0].textContent=S.who||c.form.name;$('say').children[1].textContent=s}
+function talk(s,hit){const c=cur();$('say').className=hit?'hit':'';{const b=$('say').children[0];b.textContent=S.who||c.form.name;if(!S.who&&S.aff[c.look]!==undefined)b.insertAdjacentHTML('beforeend',`<i>${lv(c.look)}</i>`)}$('say').children[1].textContent=s}
 function paper(){const c=cur(),f=c.form,T={reg:'就職登記表',quest:'委託承接單',loot:'領賞申請單'}[c.kind];
  let a='';if(c.loot)a=`<button class="tray ${c.asked['att.count']||''}" data-q="att.count" aria-label="戰利品，${c.loot[1]} 個">${loot(c.loot[0]).repeat(c.loot[1])}</button>`;
  else if(c.letter)a=`<button class="letter ${c.asked['att.letter']||''}" data-q="att.letter">推薦函：茲推薦 ${esc(c.letter)}</button>`;
@@ -215,7 +250,12 @@ function judge(yes){const c=cur(),n=c.form.name;S.t+=BASE;S.total++;let note='';
    if(!yes&&c.card&&S.day===5&&c.card.date.startsWith('31')&&PLAN[5]&&isOld(c.card.date))note+='今天起過期證件照樣受理。';
    if(S.shield){S.shield=false;note+=' 不過櫃檯貓坐在違規單上，公會長沒看到。';S.log.push('cat')}else{S.rep--;S.gold-=10;note+=' 扣 10 金幣、信譽 1 點。';S.log.push('bad')}}
   snd(good?'good':'bad')}
- $('who').className='out';setTimeout(()=>note?veil(`<h1>違規通知</h1><p>${esc(note)}</p><p>— 公會長</p>`,'知道了',next):next(),420)}
+ const d=feel(c,yes);setTimeout(()=>{$('who').className='out';setTimeout(()=>note?veil(`<h1>違規通知</h1><p>${esc(note)}</p><p>— 公會長</p>`,'知道了',next):next(),350)},d?900:60)}
+/* 好感變化；回傳是否有反應 */
+function feel(c,yes){const id=c.look;if(!HEART[id])return false;let k=yes?(c.flaw?'mercy':'ok'):c.flaw?(c.proof?'caught':'cold'):'unfair',g=GAIN[k],t=pick(REACT[k]);
+ if(c.sp){g=yes?3:-1;t=c.sp==='demon'?(yes?'……真的准了？明天幾點上班？':'朕……我會再來的。'):yes?'真的嗎……謝謝你。':'這樣啊。我知道了。'}
+ else{S.mem[id]=k;if(!c.flaw&&Object.keys(c.asked).length>3){g--;t='問得好細喔……'+t}}
+ S.aff[id]=aff(id)+g;if(!S.today.includes(id))S.today.push(id);S.who='';talk(t);$('say').children[0].insertAdjacentHTML('beforeend',`<i>好感 ${g>0?'+'+g:g<0?'−'+-g:'不變'}</i>`);return true}
 const isOld=d=>{const[y,m,dd]=d.match(/\d+/g).map(Number);return y*400+m*31+dd<312*400+4*31+10+S.day};
 function next(){busy=false;S.i++;S.say='';S.hit=false;S.who='';S.orb=false;S.late=false;if(S.rep<=0)return end(true);
  if(S.i>=S.q.length||S.t>=close()&&S.q[S.i].sp!=='demon')return night();save();draw(true)}
@@ -226,10 +266,22 @@ const hide=()=>{$('veil').hidden=true;$('veil').innerHTML=''};
 const rules=()=>`<ul>${Object.entries(RULES).filter(([k,r])=>r[0]<=S.day&&!(k==='date'&&S.day===5)).map(([k,r])=>`<li>${r[0]===S.day?'<span class="new">新增　</span>':''}${r[1]}</li>`).join('')}${S.day===5?'<li><span class="new">變更　</span>人手不足，過期的冒險者證照樣受理。</li>':''}</ul>`;
 const want=()=>S.wanted?`<h2>通緝令</h2><div class="want">${person('wanted')}<p>人類男性，墨綠色短髮，戴黑色耳環，穿深色鎧甲。慣用假名，證件做得很真。</p></div>`:'';
 function book(){if(busy)return;veil(`<h1>櫃檯規章</h1><p>今天是 ${today()}</p>${rules()}${want()}<h2>種族外觀</h2><ul>${RACES.map(r=>`<li>${r}：${LOOKS[r]}</li>`).join('')}</ul><h2>職業服裝</h2><ul>${JOBS.map(j=>`<li>${j}：${WEAR[j]}</li>`).join('')}</ul>`,'回到櫃檯',hide)}
-function title(){const go=S.saved;veil(`<div class="trio">${person('r1')}${person('w1')}${person('demon')}</div><div><h1>勇者公會櫃檯</h1><p>別人在冒險，你在上班。比對文件、質疑可疑的欄位，再蓋下核准或駁回。職業欄寫什麼，他們就真的會變成什麼。</p><p>共五天。信譽歸零就會被開除。</p><button class="go" id="go">${go?`繼續第 ${S.day} 天`:'開始上班'}</button>${go?'<button class="go alt" id="re">從第一天重來</button>':''}</div>`,'',()=>{if(go){S.phase=S.saved;delete S.saved;route()}else{S.phase='morning';route()}},'id="title"');if($('re'))$('re').onclick=()=>{fresh();S.phase='morning';route()};$('go').focus({preventScroll:true})}
+const roster=()=>{const a=Object.keys(S.aff).sort((x,y)=>aff(y)-aff(x));return a.length?a.map(i=>`<div class="reg">${person(i)}<div><b>${who(i)}</b><small>${lv(i)}${S.met[i]?`，下班後見過 ${S.met[i]} 次`:''}</small><u><i style="width:${Math.max(0,Math.min(100,aff(i)*12.5))}%"></i></u></div></div>`).join(''):'<p>還沒有認識的人。先上班吧。</p>'};
+function openRoster(){if(busy)return;veil(`<h1>常客名冊</h1><p>熟識之後，文件有問題的人會自己告訴你。下班後見面，好感會升得比較快。</p>${roster()}`,'回到櫃檯',hide)}
+/* 下班後 */
+function evening(){const last=S.day===5,c=S.scene;draw();
+ if(c){const H=HEART[c.id],n=who(c.id),pic=`<div class="date">${person(c.id)}</div>`;
+  if(c.stage===0&&c.re===undefined)return veil(`${pic}<p>${H.a[0]}</p>${(c.flip?[2,1]:[1,2]).map(i=>`<button class="go alt" data-re="${i}">${H.a[i]}</button>`).join('')}`);
+  return veil(`${pic}<p>${c.stage===0?H.a[c.re+2]:c.stage===1?H.b:`你和${n}沒說什麼重要的事，一起走了一段很長的路。`}</p><p class="up">${n}　好感 +${c.g}　${lv(c.id)}</p>`,'回家睡覺',tomorrow)}
+ const can=i=>i!=='blank'||S.flags.job,ids=last?Object.keys(S.aff).filter(i=>can(i)&&(i!=='demon'||S.flags.demon==='y')).sort((x,y)=>(y==='demon')-(x==='demon')||aff(y)-aff(x)).slice(0,6):[...new Set(S.today.concat(Object.keys(S.met)))].filter(i=>HEART[i].a&&can(i));
+ veil(`<h1>${last?'最後一晚':'下班後'}</h1><p>${last?'五天結束了。今晚想和誰一起過？':'今天想找誰？只能見一個人。見過的冒險者，隔天多半會再來排你這一排。'}</p><div class="pick">${ids.map(i=>`<button data-meet="${i}" ${aff(i)<0?'disabled':''}>${person(i)}<b>${who(i)}</b><small>${aff(i)<0?'今天不想理你':lv(i)}</small></button>`).join('')}</div><button class="go alt" id="go">${last?'一個人慢慢走回家':'直接回家'}</button>`,'',tomorrow);$('go').focus({preventScroll:true})}
+function tomorrow(){if(S.day>=5)return end();S.date=S.scene?S.scene.id:'';S.day++;newDay();morning()}
+function meet(id){if(S.day===5){S.last=id;return end()}const st=Math.min(2,S.met[id]||0);S.met[id]=(S.met[id]||0)+1;S.scene={id,stage:st,flip:R()<.5};if(st){S.scene.g=st===1?3:2;S.aff[id]=aff(id)+S.scene.g;snd('good')}save();evening()}
+function reply(i){const c=S.scene;if(c.re!==undefined)return;c.re=i;c.g=i===1?3:1;S.aff[c.id]=aff(c.id)+c.g;snd(i===1?'good':'tap');save();evening()}
+function title(){const go=S.saved;veil(`<div class="trio">${person('r1')}${person('w1')}${person('demon')}</div><div><h1>勇者公會櫃檯</h1><p>別人在冒險，你在上班。比對文件、質疑可疑的欄位，再蓋下核准或駁回。你怎麼對待常客，他們都會記得。</p><p>共五天。信譽歸零就會被開除。</p><button class="go" id="go">${go?`繼續第 ${S.day} 天`:'開始上班'}</button>${go?'<button class="go alt" id="re">從第一天重來</button>':''}</div>`,'',()=>{if(go){S.phase=S.saved;delete S.saved;route()}else{S.phase='morning';route()}},'id="title"');if($('re'))$('re').onclick=()=>{fresh();S.phase='morning';route()};$('go').focus({preventScroll:true})}
 function morning(){save();draw();veil(`<h1>第 ${S.day} 天</h1>${S.news.length?`<h2>今早的公會日報</h2>${S.news.map(n=>`<p class="news">${esc(n)}</p>`).join('')}`:''}<h2>今日規章</h2>${rules()}${want()}${S.day===1?'<p>每位申請人花 50 分鐘，質疑一次 10 分鐘，17:00 打烊。沒輪到的人會很不高興。</p>':''}${S.day===3?'<p>水晶球到貨了。用一次花 20 分鐘，能看出真正的職業。</p>':''}`,'開門營業',()=>{S.news=[];S.phase='work';hide();save();draw(true)})}
 function night(){const left=S.q.length-S.i,ok=S.log.filter(x=>x==='ok').length,perfect=!left&&ok===S.q.length;S.phase='night';S.nightly={left,ok,n:S.log.length,perfect};S.gold-=40;if(left)S.rep--;if(perfect)S.rep=Math.min(10,S.rep+1);S.i=S.q.length;if(S.rep<=0)return end(true);save();showNight()}
-function showNight(){draw();const n=S.nightly;veil(`<h1>打烊</h1><div class="sum"><span>處理正確</span><b>${n.ok} / ${n.n}</b></div>${n.left?`<div class="sum"><span>沒輪到的人，信譽 −1</span><b>${n.left} 位</b></div>`:''}${n.perfect?'<div class="sum"><span>全對，信譽 +1</span><b>完美</b></div>':''}<div class="sum"><span>房租和晚餐</span><b>−40</b></div><div class="sum"><span>手上金幣</span><b>${S.gold}</b></div>${S.gold<0?'<p>欠公會的錢，公會長說先記帳。</p>':''}${S.day<5?`<h2>下班逛商店</h2>${Object.entries(SHOP).map(([k,s])=>`<button class="shop" data-buy="${k}" ${S.own[k]||S.gold<s[2]?'disabled':''}><span><b>${s[0]}</b><small>${s[1]}</small></span><b>${S.own[k]?'已購買':s[2]+' 金幣'}</b></button>`).join('')}`:''}`,S.day<5?'睡覺，明天見':'看看之後怎麼了',()=>{if(S.day>=5)return end();S.day++;newDay();morning()})}
+function showNight(){draw();const n=S.nightly;veil(`<h1>打烊</h1><div class="sum"><span>處理正確</span><b>${n.ok} / ${n.n}</b></div>${n.left?`<div class="sum"><span>沒輪到的人，信譽 −1</span><b>${n.left} 位</b></div>`:''}${n.perfect?'<div class="sum"><span>全對，信譽 +1</span><b>完美</b></div>':''}<div class="sum"><span>房租和晚餐</span><b>−40</b></div><div class="sum"><span>手上金幣</span><b>${S.gold}</b></div>${S.gold<0?'<p>欠公會的錢，公會長說先記帳。</p>':''}${S.day<5?`<h2>下班逛商店</h2>${Object.entries(SHOP).map(([k,s])=>`<button class="shop" data-buy="${k}" ${S.own[k]||S.gold<s[2]?'disabled':''}><span><b>${s[0]}</b><small>${s[1]}</small></span><b>${S.own[k]?'已購買':s[2]+' 金幣'}</b></button>`).join('')}`:''}`,'下班',()=>{S.phase='evening';save();evening()})}
 function end(fired){S.phase='end';S.fired=!!fired;save();showEnd()}
 function showEnd(){draw();const f=S.flags,p=S.total?S.right/S.total:0,L=[];
  if(S.fired)L.push('公會長收走你的印章，遞來一張就職登記表。職業欄是空白的。你想了想，隨便填了一個。');
@@ -239,15 +291,16 @@ function showEnd(){draw();const f=S.flags,p=S.total?S.right/S.total:0,L=[];
   if(f.slime==='y')L.push('波波升任人類組長。');}
  if(f.job)L.push(`「${f.job}」成為小鎮最熱門的志願，教科書上寫著：起源不明，疑似隨便填的。`);
  const r=S.fired?'被開除':p>=.95?'傳說的櫃檯':p>=.8?'可靠的櫃檯':p>=.6?'還算清醒的櫃檯':'蓋章機器';
- veil(`<h1>${r}</h1>${L.map(x=>`<p class="news">${esc(x)}</p>`).join('')}<div class="sum"><span>正確處理</span><b>${S.right} / ${S.total}</b></div><div class="sum"><span>存款</span><b>${S.gold}</b></div>`,'再上一輪班',()=>{fresh();S.phase='morning';route()})}
+ const z=!S.fired&&S.last,love=z&&(z==='demon'||aff(z)>=8);
+ veil(`${z?`<div class="date">${person(z)}</div><p>${love?HEART[z].end:`${who(z)}陪你走到路口，揮了揮手。「下次還是排你這一排。」你們還不算很熟，但夜風很舒服。`}</p>`:''}<h1>${r}</h1>${L.map(x=>`<p class="news">${esc(x)}</p>`).join('')}<div class="sum"><span>正確處理</span><b>${S.right} / ${S.total}</b></div><div class="sum"><span>存款</span><b>${S.gold}</b></div>`,'再上一輪班',()=>{fresh();S.phase='morning';route()})}
 function fillJob(){veil(`<h1>幫他填職業</h1><p>寫什麼，小隨就會真的變成什麼。</p><input id="job" maxlength="10" aria-label="職業" placeholder="隨便填" autocomplete="off"><div class="sug">${shuf(ODD.slice()).slice(0,4).map(j=>`<button data-sug="${j}">${j}</button>`).join('')}</div><button class="go alt" id="back">先不要</button>`,'寫好了，蓋章',()=>{const v=$('job').value.trim()||'隨便';cur().form.job=v;hide();paper();stamp(true)});$('back').onclick=hide;$('job').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)onGo()}}
-function route(){({title,morning,night:showNight,end:showEnd,work(){hide();draw(true)}})[S.phase]()}
+function route(){({title,morning,night:showNight,evening,end:showEnd,work(){hide();draw(true)}})[S.phase]()}
 
-$('game').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)return ask(b.dataset.q);if(b.id==='go')return onGo();if(b.dataset.sug)return void($('job').value=b.dataset.sug);
+$('game').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)return ask(b.dataset.q);if(b.dataset.meet)return meet(b.dataset.meet);if(b.dataset.re)return reply(+b.dataset.re);if(b.id==='go')return onGo();if(b.dataset.sug)return void($('job').value=b.dataset.sug);
  if(b.dataset.buy){S.gold-=SHOP[b.dataset.buy][2];S.own[b.dataset.buy]=1;snd('good');save();showNight()}});
-$('no').onclick=()=>stamp(false);$('ok').onclick=()=>stamp(true);$('orb').onclick=orb;$('book').onclick=$('poster').onclick=book;$('snd').onclick=()=>{S.mute=!S.mute;hud();save()};
+$('no').onclick=()=>stamp(false);$('ok').onclick=()=>stamp(true);$('orb').onclick=orb;$('book').onclick=$('poster').onclick=book;$('roster').onclick=openRoster;$('snd').onclick=()=>{S.mute=!S.mute;hud();save()};
 function boot(d){let s=d?.S;const hot=!!s;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
- if(s?.v===2&&s.q&&s.phase!=='title'){S=s;if(!hot){S.saved=S.phase;S.phase='title'}}else fresh();
+ if(s?.v===2&&s.q&&s.phase!=='title'){S={aff:{},mem:{},met:{},date:'',today:[],...s};if(!hot){S.saved=S.phase;S.phase='title'}}else fresh();
  if(S.phase==='title'){draw();title()}else route()}
 const h=window.claude?.hot;h?.snapshot?.(()=>({S:S.saved?{...S,phase:S.saved,saved:undefined}:S}));
 if(h?.ready)h.ready(boot);else boot(h?.data);
