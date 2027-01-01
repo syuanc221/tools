@@ -31,7 +31,7 @@
     tiles.forEach((t,k)=>{
       const d=a+k*step;
       t.style.transform=`rotate(${d}deg) translateY(calc(var(--r) * -1)) scale(${k===win?1.2:1})`;
-      t.firstElementChild.style.transform=`rotate(${-d}deg) scale(1.42)`;
+      t.firstElementChild.style.transform=`rotate(${-d}deg) scale(1.18)`;
     });
   }
   function frame(now){
